@@ -1,0 +1,17 @@
+// Cloudflare Workers config for suhaanmobhani.com.
+// The site is static: the Worker only serves the files in ./site (no Worker script, no build step).
+// Workers Builds (connected to GitHub, branch main) runs `npm run build` (a no-op) then `npx wrangler deploy`.
+{
+  "name": "suhaan-personal-website",
+  "compatibility_date": "2025-11-01",
+  "assets": {
+    "directory": "./site",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "none"
+  },
+  "routes": [
+    { "pattern": "suhaanmobhani.com", "custom_domain": true }
+  ],
+  "workers_dev": true,
+  "preview_urls": true
+}
