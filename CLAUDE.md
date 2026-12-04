@@ -24,7 +24,8 @@ It is live. Your job: keep it working and finish the open tasks at the bottom, w
 | Claim on the site | Source |
 |---|---|
 | Founder of Tutix (2026 to now), "the AI tutor that's one call away", tutix.ai | CV (founder); Product Hunt launch page, producthunt.com/products/tutix-ai (launched 2026); tutix.ai |
-| MEng Computing (AI & ML), Imperial College London, 2025 onwards | CV |
+| MEng Computing (AI & ML), Imperial College London, 2025 onwards, First Class | CV |
+| Head of Technology (and committee member), Imperial Entrepreneurship Society; building Imperial Foundry | CV (December 2026 version) |
 | IMC Prosperity 4 (2026): 3rd in the UK, 13th in the world, Python trading strategies | CV |
 | AI Specialist intern, Jerpoint Capital, Aug–Sep 2026 (trading systems, internal tools, AI workflows with MCPs) | CV |
 | Fund quant intern, Alchemy Capital, Aug–Sep 2025 | CV |
@@ -35,7 +36,7 @@ It is live. Your job: keep it working and finish the open tasks at the bottom, w
 | Johns Hopkins CTY Grand Honors, 2021 | https://robinage.com/suhaan-mobhani-brightest-in-the-world/ |
 | AP Scholar with Distinction + AP International Diploma, 2022 | https://robinage.com/?p=89385 |
 | Mentored nearly 60 students for contests | CV |
-| Co-founded IMTC, a free international maths contest, 2019–2025 | CV; imtcontest.org |
+| Co-founded IMTC, a free international maths contest for 5000+ mathletes, 2019–2025 | CV; imtcontest.org |
 | Aditya Birla World Academy: A* A* A* at A Level (maths, CS, physics), nine A*s at IGCSE | CV |
 | 430 hours of service in Mombasa, Scouts since 2013, FIRST Robotics | CV |
 | Contact: suhaan@mobhani.com, linkedin.com/in/suhaan-mobhani, instagram.com/buildwithsuhaan | Suhaan |
@@ -149,7 +150,7 @@ The live site is the Cloudflare Worker **`suhaan-personal-website`** (static ass
 
 ## Open tasks, in order
 
-Done: deployed to suhaanmobhani.com (December 2026); `cv.pdf` confirmed as the latest CV (it adds Jerpoint Capital and IMC Prosperity 4 over the previous one); a Content-Security-Policy and HSTS in `_headers`; Person structured data (JSON-LD) in `<head>`; the floating jump button really floats on phones (a later `[data-rough]` rule had made it `position: relative`); the boxed "harness" no longer cuts into the line above; legibility fixes to the handwriting (see "How the handwriting works").
+Done: deployed to suhaanmobhani.com (December 2026); `cv.pdf` is the latest CV (December 2026: First Class, 5000+ IMTC mathletes, Imperial Entrepreneurship Society); a Content-Security-Policy and HSTS in `_headers`; Person structured data (JSON-LD) in `<head>`; the floating jump button really floats on phones (a later `[data-rough]` rule had made it `position: relative`); the boxed "harness" no longer cuts into the line above; legibility fixes to the handwriting (see "How the handwriting works").
 
 Browser results: all 31 checks pass in Chromium and Firefox, and in Chromium through `wrangler dev` (real headers and CSP). In headless WebKit the two "fast fling: everything flown past is complete" checks fail, as they did in the site as handed over: headless WebKit runs `requestAnimationFrame` at about 14 frames a second (no display), so the off-screen queue finishes about 0.2–0.4s after the fling instead of during it. Real Safari runs at 60–120Hz; confirm on a device (task 2). The queue now takes about half of each frame (4–24ms) instead of a fixed 8ms, which also helps Low Power Mode (30Hz) and 120Hz screens.
 
