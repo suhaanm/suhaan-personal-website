@@ -14,7 +14,7 @@ It is live. Your job: keep it working and finish the open tasks at the bottom, w
 - **No dark mode.** Warm cream paper only; this was chosen over a different paper per region.
 - **All visible text must look handwritten or hand-designed.** Never let a typeface show through (see "How the handwriting works").
 - The handwriting is deliberately **scrappy but readable**. If you change letterforms, check legibility at body size (about 17–19px), especially r/c, a/o, n/h.
-- **Keep the current amount of text.** Use graphics rather than adding paragraphs.
+- **Keep the current amount of text.** Use graphics rather than adding paragraphs. (December 2026: Suhaan is happy for more sticky notes and graphics.)
 - Describe his work as building **"AI harnesses"**, and him as an **AI engineer** (transitioning into the role).
 - Do not show his phone number, his Imperial email or any follower counts.
 - Motion must stay fast and adaptive (see "Motion and edge cases"). Do not regress any check in `tools/test_site.py`.
@@ -37,10 +37,10 @@ It is live. Your job: keep it working and finish the open tasks at the bottom, w
 | AP Scholar with Distinction + AP International Diploma, 2022 | https://robinage.com/?p=89385 |
 | Mentored nearly 60 students for contests | CV |
 | Co-founded IMTC, a free international maths contest for 5000+ mathletes, 2019–2025 | CV; imtcontest.org |
-| Aditya Birla World Academy: A* A* A* at A Level (maths, CS, physics), nine A*s at IGCSE | CV |
+| Aditya Birla World Academy: 7 A Level subjects (A* in maths, computer science and physics; also further maths, chemistry, economics, AS English), on a 100% merit scholarship; nine A*s at IGCSE | CV; "7 subjects" from Suhaan (the IPQ is not counted as one) |
 | 430 hours of service in Mombasa, Scouts since 2013, FIRST Robotics | CV |
 | Contact: suhaan@mobhani.com, linkedin.com/in/suhaan-mobhani, instagram.com/buildwithsuhaan | Suhaan |
-| Logo: an integral sign (∫), "a stretched S" | Suhaan |
+| Logo: an integral sign (∫), "a stretched S" | Suhaan. Do not explain it on the page: he had the "my logo: an ∫" note removed (December 2026) |
 
 The crossed-out words ("things I've ~~done~~ made", "where I've ~~been~~ worked", "maths, ~~only~~ mostly contests", "let's ~~talk~~ build something") are playful corrections. They are hidden from screen readers (`aria-hidden`) and from copy-paste (`user-select: none`).
 
@@ -104,6 +104,7 @@ Run it locally with `python3 -m http.server 8000 --directory site`, then open ht
 | `data-branch`, `data-tl`, `data-tally`, `data-swash`, `data-smudge`, `data-blot` | mind-map branch, timeline stop, tally marks, highlighter swash, smudge, ink blot |
 | `.xo` | crossed-out word (scribbled through after it is written) |
 | `.margin-note` | absolutely positioned gel-pen note (hidden on small screens where noted in CSS) |
+| `.now` | **state class only**: the script adds it to every sticky it finishes at once. Never style a layout class called `.now` (the hero's sticky is `.now-note`) |
 
 ## Motion and edge cases (keep these working)
 

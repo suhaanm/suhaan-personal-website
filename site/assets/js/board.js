@@ -266,6 +266,8 @@
     books: [{ p: 'M12 68L88 68L88 88L12 88Z', fill: 1 }, { p: 'M18 48L82 48L82 68L18 68Z' }, { p: 'M26 28L74 28L74 48L26 48Z', fill: 1 }],
     pencil: [{ p: 'M16 84L24 60L72 12L88 28L40 76Z', fill: 1 }, { p: 'M16 84L24 60L40 76Z' }, { p: 'M64 20L80 36' }],
     plane: [{ p: 'M6 52L94 14L66 88L50 60Z', fill: 1 }, { p: 'M94 14L50 60' }],
+    rocket: [{ p: 'M50 6C66 20 72 42 66 70L34 70C28 42 34 20 50 6Z', fill: 1 }, { c: [50, 36, 16] }, { p: 'M35 52L18 74L34 70Z' }, { p: 'M65 52L82 74L66 70Z' },
+      { p: 'M42 72C42 84 47 88 50 96C53 88 58 84 58 72', fill: 1, fc: 'hl-orange' }],
     chip: [{ p: 'M26 26L74 26L74 74L26 74Z', fill: 1 }, { p: 'M40 40L60 40L60 60L40 60Z' }, { p: 'M36 26L36 13M50 26L50 13M64 26L64 13M36 74L36 87M50 74L50 87M64 74L64 87M26 36L13 36M26 50L13 50M26 64L13 64M74 36L87 36M74 50L87 50M74 64L87 64', w: .8 }],
     mathscene: { vb: [300, 210], shapes: [
       { c: [112, 92, 124] }, { p: 'M112 30L166 124L58 124Z', fill: 1, fc: 'hl-blue' }, { p: 'M112 30L112 124', w: .7 }, { p: 'M74 124C76 114 70 108 66 106', w: .7 },
@@ -678,7 +680,12 @@
     var ro = new ResizeObserver(function (es) {
       es.forEach(function (e) {
         var x = e.target, sz = x.offsetWidth + 'x' + x.offsetHeight;
-        if (x._rs === undefined) { x._rs = sz; return; }
+        if (x._rs === undefined) {
+          x._rs = sz;
+          // a sticky note's paper drawn at a size the layout has since left is redrawn (the first observation used to keep it)
+          if (x._size && x._size !== sz && x.dataset.rough === 'note') drawHost(x, 0);
+          return;
+        }
         if (x._rs === sz) return;
         x._rs = sz;
         var z = x.classList.contains('zone') ? x : x.closest('.zone');

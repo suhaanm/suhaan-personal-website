@@ -103,12 +103,11 @@ svg[data-icon], .tally { overflow: visible; }
 .hero-row { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, .9fr); gap: clamp(20px, 4vw, 60px); align-items: start; }
 .sub { font-size: clamp(27px, 3vw, 38px); }
 .lead { font-size: clamp(19px, 2vw, 25px); margin-top: 14px; max-width: 24em; }
-.hero-art { position: relative; isolation: isolate; padding-top: 58px; margin-top: clamp(-110px, -8vw, -40px); }
+.hero-art { position: relative; isolation: isolate; padding-top: 20px; margin-top: clamp(-110px, -8vw, -40px); }
 .logo-ink { display: block; width: min(50%, 190px); margin: 0 auto; overflow: visible; }
 .sw-hero { left: 18%; top: 11%; width: 64%; height: 40%; }
-.logo-ann { position: absolute; right: 0; top: 0; text-align: right; font-size: clamp(20px, 2vw, 26px); }
-.ann-arrow { position: absolute; right: 22%; top: 46px; width: 24%; height: 66px; overflow: visible; }
-.now { margin: 24px auto 0; max-width: 260px; font: 600 22px/1.2 var(--note); }
+/* (not .now: the script adds .now to any sticky it finishes at once, so a layout rule on .now would hit them all) */
+.now-note { margin: 24px auto 0; max-width: 260px; font: 600 22px/1.2 var(--note); }
 .badges { display: flex; flex-wrap: wrap; gap: 24px clamp(30px, 5vw, 70px); margin-top: clamp(40px, 6vw, 70px); }
 .badges li { display: flex; align-items: center; gap: 18px; }
 .big { display: inline-block; font-weight: 770; font-size: clamp(38px, 4.4vw, 54px); line-height: 1; font-variation-settings: "INFM" 90, "BNCE" 30; }
@@ -175,8 +174,21 @@ svg[data-icon], .tally { overflow: visible; }
 .col { display: grid; gap: 2px; align-content: start; }
 .col .icon { margin-bottom: 8px; }
 .col .note { font-size: clamp(21px, 2vw, 25px); margin-bottom: 14px; }
-.beyond { display: flex; gap: 12px; align-items: flex-start; max-width: 500px; margin: clamp(22px, 3vw, 34px) auto 0; }
-.beyond .note { font-size: clamp(21px, 2vw, 25px); line-height: 1.22; }
+/* a row of notes under the columns: a report card, Imperial Entrepreneurship Society, beyond the code */
+.notes { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start; gap: 28px clamp(20px, 3vw, 34px); margin-top: clamp(28px, 4vw, 44px); }
+.card { width: min(100%, 280px); padding: 18px 22px 22px; }
+.card-h { font-size: clamp(20px, 1.9vw, 24px); margin-bottom: 4px; }
+.grades { display: grid; gap: 11px; margin: 6px 0 12px; }
+.grades li { display: flex; justify-content: space-between; align-items: center; gap: 14px; }
+.grades .note { font-size: clamp(21px, 2vw, 25px); line-height: 1.25; }
+.grades .g { display: inline-block; line-height: 1; font-weight: 700; padding: 1px 4px; margin-right: 4px; }
+.card-more, .card-foot { font-size: clamp(19px, 1.8vw, 22px); line-height: 1.2; }
+.card-foot { margin-top: 8px; }
+.iesoc, .beyond { display: flex; gap: 10px; align-items: flex-start; }
+.iesoc { width: min(100%, 272px); margin-top: 30px; }
+.beyond { width: min(100%, 260px); margin-top: 10px; }
+.iesoc .note, .beyond .note { font-size: clamp(20px, 1.9vw, 24px); line-height: 1.22; }
+@media (max-width: 600px) { .iesoc, .beyond { margin-top: 0; } .card, .iesoc, .beyond { width: min(100%, 320px); } }
 
 /* ---------- say hi ---------- */
 .hi { width: min(940px, 100%); margin-inline: auto; --pt: -.4deg; }
@@ -258,7 +270,7 @@ svg.hw { position: absolute; left: 0; top: 0; overflow: visible; pointer-events:
 .sp-a { width: 48px; height: 48px; left: clamp(280px, 60vw, 760px); top: clamp(56px, 8vw, 110px); }
 .sp-b { width: 26px; height: 26px; left: clamp(330px, 64vw, 818px); top: clamp(28px, 5vw, 70px); }
 .scene { display: block; width: min(100%, 400px); aspect-ratio: 300 / 240; height: auto; margin: 0 auto; overflow: visible; }
-.hero-art .now { margin: -26px 4% 0 auto; z-index: 2; }
+.hero-art .now-note { margin: -26px 4% 0 auto; z-index: 2; }
 .ic { display: flex; align-items: flex-end; gap: 4px; }
 .icon.sm { width: 40px; height: 40px; }
 .n1 .ic, .n3 .ic { flex-direction: row-reverse; }
@@ -324,7 +336,7 @@ html[data-theme="cream"] .bar { background: rgba(246, 238, 220, .88); }
 html[data-theme="cream"] body::after { content: ""; position: fixed; inset: 0; z-index: 29; pointer-events: none; background: radial-gradient(125% 95% at 50% 45%, transparent 60%, rgba(110, 80, 35, .12) 100%); }
 
 /* the script hand runs wider than the text it sits on: give its words room */
-.hw-on .note, .hw-on .brand span, .hw-on .nav a, .hw-on .cv-tag span, .hw-on .now p, .hw-on .src, .hw-on .legal, .hw-on .pages-btn span, .hw-on .toast { word-spacing: .34em; letter-spacing: .045em; }
+.hw-on .note, .hw-on .brand span, .hw-on .nav a, .hw-on .cv-tag span, .hw-on .now-note p, .hw-on .src, .hw-on .legal, .hw-on .pages-btn span, .hw-on .toast { word-spacing: .34em; letter-spacing: .045em; }
 
 /* ---------- v13: real notes ---------- */
 .xo { -webkit-user-select: none; user-select: none; }
