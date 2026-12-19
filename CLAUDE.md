@@ -23,6 +23,7 @@ It is live. Your job: keep it working and finish the open tasks at the bottom, w
 
 | Claim on the site | Source |
 |---|---|
+| Co-founder and CEO of Malleo (December 2026 to now), "software that bends to each person using it", getmalleo.com | LinkedIn experience (Co-Founder & CEO, Dec 2026 to present); getmalleo.com/about (founded 2026, London; the tagline) |
 | Founder of Tutix (2026 to now), "the AI tutor that's one call away", tutix.ai | CV (founder); Product Hunt launch page, producthunt.com/products/tutix-ai (launched 2026); tutix.ai |
 | MEng Computing (AI & ML), Imperial College London, 2025 onwards, First Class | CV |
 | Head of Technology (and committee member), Imperial Entrepreneurship Society; building Imperial Foundry | CV (December 2026 version) |
