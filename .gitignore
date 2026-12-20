@@ -19,3 +19,9 @@ dist/
 
 # Claude Code local settings
 .claude/settings.local.json
+
+# Local-only reference articles (the three first drafts: kept for design and style, never deployed)
+articles/_reference/
+
+# Throwaway preview builds (tools/build_articles.py --out .preview)
+.preview/

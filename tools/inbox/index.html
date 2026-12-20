@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<!-- The project inbox (see CLAUDE.md, "Project articles"). This public copy has placeholders: before updating the artifact,
+     replace ARTIFACT_URL and ARTIFACT_SLUG with its link and slug (kept in Claude's memory), and ship fonts/, paper/ and ink/ beside it. -->
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Project inbox</title>
+<meta name="claude:search" content="A project inbox on cream notebook paper: each project posted to it waits as an index card until it is written up as an article on a personal website. People add a project from another Claude session with a copyable prompt, or by hand with a short form and screenshots. Each card shows its status, from new to drafting, ready for review and live. Like a submissions queue or an editorial inbox.">
+<style>
+@font-face { font-family: "Suhaan Hand"; src: url("fonts/suhaan-hand-regular.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Suhaan Hand"; src: url("fonts/suhaan-hand-italic.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: "Suhaan Hand"; src: url("fonts/suhaan-hand-bold.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+:root {
+  color-scheme: light;
+  --paper: #f6eedc; --card: #fffdf8; --ink: #1b1d22; --soft: #4a4d55; --pencil: #646871;
+  --blue: #2347b5; --red: #c92b26; --green: #1f7a4a; --note: #fff0a1; --note-ink: #1b1d22;
+  --margin: rgba(211, 48, 43, .34); --lines: rgba(35, 71, 181, .17); --head-rule: rgba(211, 48, 43, .5);
+  --shadow: 0 1px 1px rgba(60, 40, 10, .13), 0 16px 28px -18px rgba(60, 40, 10, .45);
+  --tape: rgba(238, 229, 205, .85); --field: #fffefb; --blend: multiply;
+  --hand: "Suhaan Hand", "Segoe Print", "Bradley Hand", "Comic Neue", cursive;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme=light]) {
+    color-scheme: dark;
+    --paper: #1c1915; --card: #28241e; --ink: #f1e8d4; --soft: #d2c8b3; --pencil: #a89f8c;
+    --blue: #a3b6ff; --red: #ff8f80; --green: #84d6a6; --note: #e6cb62; --note-ink: #1b1d22;
+    --margin: rgba(255, 143, 128, .28); --lines: rgba(163, 182, 255, .14); --head-rule: rgba(255, 143, 128, .45);
+    --shadow: 0 1px 1px rgba(0, 0, 0, .4), 0 16px 28px -18px rgba(0, 0, 0, .8); --tape: rgba(120, 110, 90, .55); --field: #1f1c17; --blend: soft-light;
+  }
+}
+:root[data-theme=dark] {
+  color-scheme: dark;
+  --paper: #1c1915; --card: #28241e; --ink: #f1e8d4; --soft: #d2c8b3; --pencil: #a89f8c;
+  --blue: #a3b6ff; --red: #ff8f80; --green: #84d6a6; --note: #e6cb62; --note-ink: #1b1d22;
+  --margin: rgba(255, 143, 128, .28); --lines: rgba(163, 182, 255, .14); --head-rule: rgba(255, 143, 128, .45);
+  --shadow: 0 1px 1px rgba(0, 0, 0, .4), 0 16px 28px -18px rgba(0, 0, 0, .8); --tape: rgba(120, 110, 90, .55); --field: #1f1c17; --blend: soft-light;
+}
+* { box-sizing: border-box; min-width: 0; }
+html { scroll-padding-top: 72px; }
+body {
+  margin: 0; color: var(--ink); font: 400 17px/1.55 var(--hand); overflow-x: clip;
+  background: var(--paper) url("paper/fibres.png") 0 0 / 512px; background-blend-mode: var(--blend);
+  -webkit-font-smoothing: antialiased; font-kerning: normal; font-variant-ligatures: contextual common-ligatures;
+}
+a { color: var(--blue); text-decoration: none; }
+a:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+:focus-visible { outline: 2.5px dashed var(--blue); outline-offset: 3px; border-radius: 4px; }
+h1, h2, h3, p, dl, dd, figure { margin: 0; }
+img { max-width: 100%; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+/* the bar */
+.bar { display: flex; align-items: center; gap: 10px; padding: 14px max(4vw, 16px); font: italic 400 20px/1 var(--hand); color: var(--ink); }
+.mark { width: 17px; height: 24px; background: var(--ink); -webkit-mask: url("ink/logo.svg") center / contain no-repeat; mask: url("ink/logo.svg") center / contain no-repeat; }
+.bar .where { color: var(--red); }
+
+/* the page: a column of work beside a printed red margin line */
+.sheet { position: relative; max-width: 1240px; margin: 0 auto; padding: 18px max(4vw, 16px) 72px max(4vw, 16px); }
+@media (min-width: 720px) { .sheet { padding-left: 92px; } .sheet::before { content: ""; position: absolute; top: -60px; bottom: 0; left: 58px; width: 2px; background: var(--margin); } }
+.head { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 10px 24px; margin-bottom: 34px; }
+h1 { font-weight: 700; font-size: clamp(42px, 6.4vw, 72px); line-height: 1.02; }
+.lede { grid-column: 1; max-width: 32em; font: italic 400 clamp(18px, 2vw, 21px)/1.4 var(--hand); color: var(--blue); }
+.rule { grid-column: 1 / -1; display: block; width: min(100%, 560px); height: 12px; background: var(--red); -webkit-mask: url("ink/rule.svg") 0 0 / 100% 100% no-repeat; mask: url("ink/rule.svg") 0 0 / 100% 100% no-repeat; }
+.plane { grid-column: 2; grid-row: 1 / span 2; width: 92px; height: 92px; background: var(--ink); opacity: .85; transform: rotate(-8deg); -webkit-mask: url("ink/doodle-plane.svg") center / contain no-repeat; mask: url("ink/doodle-plane.svg") center / contain no-repeat; }
+.tally { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 16px; color: var(--pencil); }
+.tally b { font-weight: 700; color: var(--ink); }
+
+.cols { display: grid; grid-template-columns: minmax(0, 1fr); gap: 40px; }
+@media (min-width: 980px) { .cols { grid-template-columns: minmax(0, 1fr) 380px; gap: 48px; align-items: start; } .side { position: sticky; top: 16px; } }
+
+/* an index card: a red rule under its head, blue lines under the rest */
+.card {
+  position: relative; background-color: var(--card); box-shadow: var(--shadow); border-radius: 2px;
+  background-image: linear-gradient(transparent 0 calc(var(--h, 58px) - 2px), var(--head-rule) calc(var(--h, 58px) - 2px) var(--h, 58px), transparent var(--h, 58px)), repeating-linear-gradient(transparent 0 29px, var(--lines) 29px 30px);
+  background-position: 0 0, 0 var(--h, 58px); background-size: 100% 100%, 100% calc(100% - var(--h, 58px)); background-repeat: no-repeat;
+}
+.tape { position: absolute; top: -13px; left: 50%; width: 104px; height: 28px; margin-left: -52px; background: var(--tape); transform: rotate(-3deg); box-shadow: 0 1px 2px rgba(60, 40, 10, .12);
+  clip-path: polygon(0 8%, 4% 0, 8% 10%, 12% 2%, 88% 0, 92% 9%, 96% 1%, 100% 7%, 100% 92%, 96% 100%, 92% 90%, 88% 98%, 12% 100%, 8% 91%, 4% 99%, 0 93%); }
+
+/* the projects */
+#list { display: grid; gap: 30px; }
+.proj { padding: 0 24px 18px; transform: rotate(-.35deg); line-height: 30px; }
+.proj:nth-child(2n) { transform: rotate(.3deg); }
+.proj-head { height: 58px; display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+.proj h3 { font-weight: 700; font-size: 25px; line-height: 1.1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+@media (max-width: 520px) { .proj { padding-inline: 18px; } .proj h3 { font-size: 21px; } }
+.status { flex: none; padding: 3px 11px 4px; font: italic 400 16px/1.2 var(--hand); color: var(--note-ink); background: var(--note); transform: rotate(2.5deg); box-shadow: 0 1px 1px rgba(80, 60, 0, .15), 0 5px 8px -6px rgba(80, 60, 0, .4); }
+.status.new { background: none; box-shadow: none; color: var(--red); border: 1.5px solid var(--red); border-radius: 50% 46% 52% 44% / 60% 50% 56% 48%; }
+.status.drafting { background: none; box-shadow: none; color: var(--blue); border-bottom: 2px solid var(--blue); padding-inline: 2px; transform: rotate(-1deg); }
+.status.published { background: none; box-shadow: none; color: var(--green); padding-left: 24px; transform: none; }
+.status.published::before { content: ""; position: absolute; margin: 3px 0 0 -24px; width: 19px; height: 16px; background: var(--green); -webkit-mask: url("ink/tick.svg") center / contain no-repeat; mask: url("ink/tick.svg") center / contain no-repeat; }
+.status.skipped { background: none; box-shadow: none; color: var(--pencil); text-decoration: line-through; }
+.meta { font-size: 15px; color: var(--pencil); }
+.blurb { font-size: 18px; color: var(--ink); }
+.facts { display: grid; grid-template-columns: 4.2em minmax(0, 1fr); gap: 0 .6em; font-size: 16px; }
+.facts dt { font-style: italic; color: var(--red); }
+.facts dd { overflow-wrap: anywhere; color: var(--soft); }
+.proj details { font-size: 16px; color: var(--soft); }
+.proj summary { cursor: pointer; width: fit-content; font-style: italic; color: var(--blue); list-style: none; min-height: 30px; }
+.proj summary::-webkit-details-marker { display: none; }
+.proj summary::before { content: "+ "; }
+.proj details[open] summary::before { content: "\2212 "; }
+.proj details p { white-space: pre-wrap; }
+.shots { display: flex; flex-wrap: wrap; gap: 12px; padding: 8px 0 4px; }
+.shots a { display: block; width: 132px; padding: 5px 5px 0; background: #fffefb; box-shadow: var(--shadow); transform: rotate(-1.5deg); }
+.shots a:nth-child(2n) { transform: rotate(1.2deg); }
+.shots img { display: block; width: 100%; height: 80px; object-fit: cover; }
+.shots span { display: block; font-size: 13px; line-height: 22px; color: #4a4d55; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.article { font-style: italic; }
+.acts { display: flex; flex-wrap: wrap; gap: 4px 18px; justify-content: flex-end; }
+.acts button { min-height: 36px; padding: 0 2px; border: 0; background: none; font: italic 400 15px/1 var(--hand); color: var(--pencil); cursor: pointer; }
+.acts button:hover { color: var(--ink); text-decoration: underline; }
+.acts button.sure { color: var(--red); }
+
+.empty { padding: 30px 28px 34px; text-align: left; border: 2px dashed var(--lines); border-radius: 4px; }
+.empty h3 { font-weight: 700; font-size: 26px; }
+.empty p { max-width: 30em; margin-top: 8px; color: var(--soft); }
+.empty .curl { display: inline-block; width: 74px; height: 56px; margin: 10px 0 0 6px; background: var(--red); transform: rotate(-30deg); -webkit-mask: url("ink/curl.svg") center / contain no-repeat; mask: url("ink/curl.svg") center / contain no-repeat; }
+@media (max-width: 979px) { .empty .curl { transform: rotate(40deg); } }
+.problem { padding: 22px 24px; color: var(--red); font-style: italic; }
+
+/* the side: ways in */
+.side { display: grid; gap: 34px; }
+.side .card { padding: 0 22px 20px; --h: 56px; line-height: 30px; }
+.side h2 { height: 56px; display: flex; align-items: center; font-weight: 700; font-size: 21px; line-height: 1.15; }
+.side p { font-size: 16px; color: var(--soft); }
+pre { margin: 10px 0 12px; padding: 12px 14px; max-height: 260px; overflow: auto; font: 400 13.5px/1.5 var(--hand); white-space: pre-wrap; color: var(--ink); background: var(--field); border: 1px solid var(--lines); border-radius: 3px; }
+.btn { min-height: 44px; padding: 8px 18px 10px; border: 0; font: italic 400 18px/1 var(--hand); color: var(--note-ink); background: var(--note); transform: rotate(-1.5deg); box-shadow: 0 1px 1px rgba(80, 60, 0, .15), 0 6px 10px -6px rgba(80, 60, 0, .45); cursor: pointer; transition: transform .2s; }
+.btn:hover { transform: rotate(0) scale(1.03); }
+.btn[disabled] { opacity: .6; cursor: progress; }
+.done { margin-left: 12px; font-style: italic; font-size: 16px; color: var(--green); }
+form { display: grid; gap: 12px; margin-top: 6px; }
+label { display: grid; gap: 2px; font-size: 15px; font-style: italic; color: var(--red); line-height: 1.4; }
+label small { font-size: 13px; font-style: normal; color: var(--pencil); }
+input, textarea { width: 100%; padding: 8px 10px; font: 400 16px/1.4 var(--hand); color: var(--ink); background: var(--field); border: 1px solid var(--lines); border-radius: 3px; }
+input:focus, textarea:focus { outline: 2px solid var(--blue); outline-offset: 0; border-color: transparent; }
+textarea { min-height: 84px; resize: vertical; }
+input[type=file] { padding: 6px; font-size: 14px; }
+.row2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; }
+@media (max-width: 420px) { .row2 { grid-template-columns: minmax(0, 1fr); } }
+.formnote { min-height: 24px; font-size: 15px; font-style: italic; color: var(--pencil); }
+.formnote.bad { color: var(--red); }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<header class="bar"><span class="mark" aria-hidden="true"></span><span>suhaan&rsquo;s notebook</span><span aria-hidden="true">&middot;</span><span class="where">project inbox</span></header>
+<main class="sheet">
+  <section class="head">
+    <h1>project inbox</h1>
+    <span class="plane" aria-hidden="true"></span>
+    <p class="lede">Projects posted here become articles at <a href="https://suhaanmobhani.com/article">suhaanmobhani.com/article</a>.</p>
+    <span class="rule" aria-hidden="true"></span>
+    <p class="tally" id="tally" aria-live="polite">opening the inbox&hellip;</p>
+  </section>
+  <div class="cols">
+    <section aria-labelledby="list-h">
+      <h2 id="list-h" class="sr">Projects</h2>
+      <div id="list"></div>
+    </section>
+    <aside class="side">
+      <section class="card">
+        <span class="tape" aria-hidden="true"></span>
+        <h2>post from your other laptop</h2>
+        <p>Paste this into Claude there, then add the project&rsquo;s details. It writes the card for you.</p>
+        <pre id="prompt">Post a project to my project inbox, a claude.ai artifact: ARTIFACT_URL
+(its slug, for the claude-artifacts tools: ARTIFACT_SLUG)
+1. Screenshots, if there are any: upload each with upload_asset on the same artifact, and keep each asset's opaque_id and url.
+2. Write one document with db_write, op "set", at path "projects/&lt;id&gt;" (the id: lowercase words and hyphens from the project's name; add -2 if it is taken), with these fields:
+   name        the project's name (required)
+   repo        its GitHub URL, or owner/name
+   blurb       two or three sentences in my words: what it is and why it exists (required)
+   details     everything worth knowing: what it does, how it works, what it is built with, what was hard, where it stands, and any numbers with their sources
+   links       [{"label": "live", "url": "https://..."}]  (the live site, a demo video, a launch page)
+   built       when, e.g. "2026" or "March to May 2026"
+   role        what I did, e.g. "solo" or "founder, built the backend"
+   stack       ["Python", "..."]
+   angle       optional: what the article should focus on or leave out
+   shots       [{"id": "&lt;opaque_id&gt;", "url": "&lt;url&gt;", "caption": "..."}]
+   status      "new"
+   postedAt    the time now, ISO 8601
+   postedFrom  where this came from, e.g. "Claude Code on my other laptop"
+Facts only: nothing you cannot back up from the code or from me. Tell me the id when it is posted.</pre>
+        <button class="btn" id="copy" type="button">copy the prompt</button><span class="done" id="copied" aria-live="polite"></span>
+      </section>
+      <section class="card" aria-labelledby="form-h">
+        <span class="tape" aria-hidden="true" style="transform: rotate(2deg)"></span>
+        <h2 id="form-h">or add one by hand</h2>
+        <form id="add" novalidate>
+          <label for="f-name">name <input id="f-name" name="name" required autocomplete="off"></label>
+          <label for="f-repo">GitHub repository <small>a link, or owner/name</small><input id="f-repo" name="repo" autocomplete="off" placeholder="suhaanm/..."></label>
+          <label for="f-blurb">what it is, in a few sentences <textarea id="f-blurb" name="blurb" required></textarea></label>
+          <label for="f-details">details <small>how it works, what it is built with, what was hard, where it stands</small><textarea id="f-details" name="details"></textarea></label>
+          <div class="row2">
+            <label for="f-built">built <input id="f-built" name="built" autocomplete="off" placeholder="2026"></label>
+            <label for="f-role">role <input id="f-role" name="role" autocomplete="off" placeholder="solo"></label>
+          </div>
+          <label for="f-stack">built with <small>separated by commas</small><input id="f-stack" name="stack" autocomplete="off"></label>
+          <label for="f-links">links <small>one a line: a label, then the link</small><textarea id="f-links" name="links" style="min-height:64px" placeholder="live https://..."></textarea></label>
+          <label for="f-angle">angle <small>optional: what the article should focus on</small><input id="f-angle" name="angle" autocomplete="off"></label>
+          <label for="f-shots">screenshots <input id="f-shots" name="shots" type="file" accept="image/png,image/jpeg,image/webp,image/gif" multiple></label>
+          <div><button class="btn" id="post" type="submit">post it</button></div>
+          <p class="formnote" id="formnote" aria-live="polite"></p>
+        </form>
+      </section>
+    </aside>
+  </div>
+</main>
+<script>
+{
+  const $ = id => document.getElementById(id);
+  const list = $('list'), tally = $('tally');
+  const LABEL = { new: 'new', drafting: 'drafting', review: 'ready for you', published: 'live', skipped: 'skipped' };
+  const ORDER = { review: 0, new: 1, drafting: 2, published: 3, skipped: 4 };
+  let db = null, assets = null, rows = [], loaded = false;
+
+  const esc = v => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+  const safeUrl = u => (typeof u === 'string' && /^https:\/\//.test(u)) || (typeof u === 'string' && u.startsWith('/_blob/')) ? u : null;
+  const repoUrl = r => !r ? null : safeUrl(r) || (/^[\w.-]+\/[\w.-]+$/.test(r) ? 'https://github.com/' + r : null);
+  const when = iso => { const d = new Date(iso); return isNaN(d) ? '' : d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }); };
+  const asList = v => Array.isArray(v) ? v : (typeof v === 'string' && v ? v.split(',').map(s => s.trim()).filter(Boolean) : []);
+
+  function card(p) {
+    const st = LABEL[p.status] ? p.status : 'new';
+    const repo = repoUrl(p.repo), art = p.article || {}, artUrl = safeUrl(art.url);
+    const facts = [];
+    if (repo) facts.push(['code', '<a href="' + esc(repo) + '" target="_blank" rel="noopener">' + esc(repo.replace(/^https:\/\/(www\.)?/, '')) + '</a>']);
+    (Array.isArray(p.links) ? p.links : []).forEach(l => { const u = safeUrl(l && l.url); if (u) facts.push([esc(l.label || 'link'), '<a href="' + esc(u) + '" target="_blank" rel="noopener">' + esc(u.replace(/^https:\/\/(www\.)?/, '')) + '</a>']); });
+    if (p.built) facts.push(['built', esc(p.built)]);
+    if (p.role) facts.push(['role', esc(p.role)]);
+    if (asList(p.stack).length) facts.push(['with', esc(asList(p.stack).join(', '))]);
+    if (p.angle) facts.push(['angle', esc(p.angle)]);
+    const shots = (Array.isArray(p.shots) ? p.shots : []).map(s => { const u = safeUrl(s && s.url) || (s && s.id ? '/_blob/' + encodeURIComponent(s.id) : null); return u ? '<a href="' + esc(u) + '" target="_blank" rel="noopener"><img src="' + esc(u) + '" alt="' + esc(s.caption || 'screenshot') + '" loading="lazy"><span>' + esc(s.caption || 'screenshot') + '</span></a>' : ''; }).join('');
+    let article = '';
+    if (artUrl) article = '<p class="article">the article: <a href="' + esc(artUrl) + '" target="_blank" rel="noopener">' + esc(artUrl.replace(/^https:\/\//, '')) + '</a></p>';
+    else if (art.slug) article = '<p class="article meta">article: /article/' + esc(art.slug) + (art.session ? ' &middot; being written by ' + esc(art.session) : '') + '</p>';
+    const meta = [p.postedAt ? 'posted ' + esc(when(p.postedAt)) : '', p.postedFrom ? 'from ' + esc(p.postedFrom) : ''].filter(Boolean).join(' &middot; ');
+    return '<article class="card proj" data-id="' + esc(p.id) + '">' +
+      '<span class="tape" aria-hidden="true"></span>' +
+      '<div class="proj-head"><h3 title="' + esc(p.name || p.id) + '">' + esc(p.name || p.id) + '</h3><span class="status ' + st + '">' + LABEL[st] + '</span></div>' +
+      (meta ? '<p class="meta">' + meta + '</p>' : '') +
+      (p.blurb ? '<p class="blurb">' + esc(p.blurb) + '</p>' : '') +
+      (facts.length ? '<dl class="facts">' + facts.map(f => '<dt>' + f[0] + '</dt><dd>' + f[1] + '</dd>').join('') + '</dl>' : '') +
+      (p.details ? '<details><summary>details</summary><p>' + esc(p.details) + '</p></details>' : '') +
+      (shots ? '<div class="shots">' + shots + '</div>' : '') + article +
+      '<div class="acts">' +
+        (st === 'skipped' ? '<button type="button" data-act="new">put it back</button>' : st === 'new' ? '<button type="button" data-act="skipped">skip it</button>' : '') +
+        '<button type="button" data-act="delete">delete</button></div>' +
+    '</article>';
+  }
+
+  function render() {
+    const sorted = rows.slice().sort((a, b) => (ORDER[a.status] ?? 1) - (ORDER[b.status] ?? 1) || String(b.postedAt || '').localeCompare(String(a.postedAt || '')));
+    if (!sorted.length) {
+      list.innerHTML = '<div class="empty"><h3>nothing posted yet</h3><p>Post a project from your other laptop with the prompt, or add one by hand. Each one waits here until it is written up as an article.</p><span class="curl" aria-hidden="true"></span></div>';
+    } else list.innerHTML = sorted.map(card).join('');
+    const n = s => rows.filter(r => (r.status || 'new') === s).length;
+    const parts = [['new', n('new')], ['ready for you', n('review')], ['drafting', n('drafting')], ['live', n('published')]].filter(x => x[1]);
+    tally.innerHTML = rows.length ? parts.map(x => '<span><b>' + x[1] + '</b> ' + x[0] + '</span>').join('') : '<span>empty for now</span>';
+  }
+
+  function problem(msg) { if (!loaded) { list.innerHTML = '<div class="card problem">' + esc(msg) + '</div>'; tally.textContent = ''; } }
+
+  list.addEventListener('click', async e => {
+    const b = e.target.closest('button[data-act]'); if (!b || !db) return;
+    const id = b.closest('[data-id]').dataset.id, act = b.dataset.act;
+    try {
+      if (act === 'delete') {
+        if (!b.classList.contains('sure')) { b.classList.add('sure'); b.textContent = 'sure? delete it'; setTimeout(() => { if (b.isConnected) { b.classList.remove('sure'); b.textContent = 'delete'; } }, 4000); return; }
+        b.disabled = true; await db.doc('projects/' + id).delete();
+      } else { b.disabled = true; await db.doc('projects/' + id).update({ status: act, updatedAt: new Date().toISOString() }); }
+    } catch (err) { b.disabled = false; b.textContent = 'could not save: try again'; }
+  });
+
+  $('copy').addEventListener('click', async () => {
+    const t = $('prompt').textContent;
+    try { await navigator.clipboard.writeText(t); $('copied').textContent = 'copied'; }
+    catch (err) { const r = document.createRange(); r.selectNodeContents($('prompt')); const s = getSelection(); s.removeAllRanges(); s.addRange(r); $('copied').textContent = 'selected: press copy'; }
+    setTimeout(() => { $('copied').textContent = ''; }, 3000);
+  });
+
+  const slug = s => String(s).toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 48) || 'project';
+  $('add').addEventListener('submit', async e => {
+    e.preventDefault();
+    const note = $('formnote'), btn = $('post'), f = e.target;
+    note.className = 'formnote';
+    const val = k => $('f-' + k).value.trim(), name = val('name'), blurb = val('blurb');
+    if (!name || !blurb) { note.className = 'formnote bad'; note.textContent = 'It needs at least a name and a few sentences on what it is.'; $(name ? 'f-blurb' : 'f-name').focus(); return; }
+    if (!db) { note.className = 'formnote bad'; note.textContent = 'The inbox is not open in this view, so nothing can be saved here.'; return; }
+    btn.disabled = true;
+    try {
+      const files = [...$('f-shots').files], shots = [];
+      if (files.length && !assets) throw new Error('Screenshots can only be added by the inbox\u2019s owner or editors.');
+      for (let i = 0; i < files.length; i++) {
+        note.textContent = 'uploading screenshot ' + (i + 1) + ' of ' + files.length + '\u2026';
+        const a = await assets.upload(files[i]);
+        shots.push({ id: a.id, url: a.url, caption: files[i].name.replace(/\.[^.]+$/, '').replace(/[-_]+/g, ' ') });
+      }
+      let id = slug(name), k = 2; const taken = new Set(rows.map(r => r.id));
+      while (taken.has(id)) id = slug(name) + '-' + k++;
+      const links = $('f-links').value.split('\n').map(l => l.trim()).filter(Boolean).map(l => { const m = l.match(/(https:\/\/\S+)/); return m ? { label: l.replace(m[1], '').trim() || 'link', url: m[1] } : null; }).filter(Boolean);
+      const doc = { name, blurb, status: 'new', postedAt: new Date().toISOString(), postedFrom: 'by hand, on this page' };
+      for (const k2 of ['repo', 'details', 'built', 'role', 'angle']) { const v = val(k2); if (v) doc[k2] = v; }
+      const stack = asList(val('stack')); if (stack.length) doc.stack = stack;
+      if (links.length) doc.links = links;
+      if (shots.length) doc.shots = shots;
+      note.textContent = 'posting\u2026';
+      await db.doc('projects/' + id).set(doc);
+      f.reset(); note.textContent = 'Posted as ' + id + '. Tell Claude a project is waiting.';
+    } catch (err) { note.className = 'formnote bad'; note.textContent = (err && err.message) || 'Could not post it: try again.'; }
+    btn.disabled = false;
+  });
+
+  addEventListener('claude:export', e => e.detail.setRows('#list', rows.map(p => ({ project: p.name || p.id, status: LABEL[p.status] || 'new', repo: p.repo || '', blurb: p.blurb || '', details: p.details || '', posted: p.postedAt || '', article: (p.article && (p.article.url || p.article.slug)) || '' }))));
+
+  const timer = setTimeout(() => problem('The inbox did not open. Reload the page to try again.'), 10000);
+  (async () => {
+    try {
+      db = window.claude && await window.claude.use('db');
+      if (!db) { clearTimeout(timer); problem('Sign in to claude.ai to open the inbox.'); return; }
+      try { assets = await window.claude.use('assets'); } catch (err) { assets = null; }
+      db.collection('projects').onSnapshot(snap => {
+        clearTimeout(timer); loaded = true;
+        rows = snap.docs.map(d => Object.assign({ id: d.id }, d.data()));
+        render();
+      }, err => { clearTimeout(timer); problem('The inbox could not be read: ' + ((err && err.message) || 'no access') + '.'); });
+    } catch (err) { clearTimeout(timer); problem('The inbox could not open: ' + ((err && err.message) || 'unknown error') + '.'); }
+  })();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

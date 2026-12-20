@@ -15,6 +15,16 @@
 /assets/brand/*
   Cache-Control: public, max-age=604800
 
+/assets/ink/*
+  Cache-Control: public, max-age=86400
+
+/assets/writing/*
+  Cache-Control: public, max-age=86400
+
+/article/feed.xml
+  Content-Type: application/rss+xml; charset=utf-8
+  Cache-Control: public, max-age=3600
+
 /assets/js/*
   Cache-Control: public, max-age=3600, must-revalidate
 

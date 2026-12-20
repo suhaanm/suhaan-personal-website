@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+  <title>Suhaan Mobhani: writing</title>
+  <link>https://suhaanmobhani.com/article</link>
+  <description>Notes on the things Suhaan Mobhani builds, written out properly.</description>
+  <language>en-GB</language>
+  <lastBuildDate>Sat, 19 Dec 2026 18:40:08 +0000</lastBuildDate>
+  <atom:link href="https://suhaanmobhani.com/article/feed.xml" rel="self" type="application/rss+xml"/>
+</channel>
+</rss>

@@ -1,0 +1,15 @@
+{
+  "seed": 4,
+  "items": [
+    {"circle": [140, 160, 190, 120], "label": "a question"},
+    {"box": [360, 90, 300, 140], "label": "the harness", "fill": "yellow"},
+    {"doodle": "chip", "at": [780, 70], "size": 120, "tilt": 6},
+    {"arrow": [[238, 150], [352, 150]], "bend": -0.2, "label": "asks"},
+    {"arrow": [[668, 150], [772, 130]], "bend": 0.15, "label": "calls", "color": "blue"},
+    {"arrow": [[820, 205], [520, 300]], "bend": -0.25, "label": "answers", "color": "red"},
+    {"note": [120, 290, 250, 110], "label": "checked before\nit goes back", "tilt": -3},
+    {"line": [[400, 330], [700, 330]], "dashed": true, "color": "pencil"},
+    {"text": "a label in the margin", "at": [420, 380], "pen": "gel", "color": "blue", "size": 26},
+    {"underline": [360, 250, 300], "color": "red"}
+  ]
+}

@@ -42,6 +42,7 @@ It is live. Your job: keep it working and finish the open tasks at the bottom, w
 | Aditya Birla World Academy: 7 A Level subjects (A* in maths, computer science and physics; also further maths, chemistry, economics, AS English), on a 100% merit scholarship; nine A*s at IGCSE | CV; "7 subjects" from Suhaan (the IPQ is not counted as one) |
 | 430 hours of service in Mombasa, Scouts since 2013, FIRST Robotics | CV |
 | Contact: suhaan@mobhani.com, linkedin.com/in/suhaan-mobhani, instagram.com/buildwithsuhaan | Suhaan |
+| Articles in `articles/`: one per project, from a record in the project inbox and the project's repository (see "Project articles") | the inbox record (Suhaan's own words), the repository, the live product; each one approved by Suhaan before it is published |
 | Logo: an integral sign (∫), "a stretched S" | Suhaan. Do not explain it on the page: he had the "my logo: an ∫" note removed (December 2026) |
 
 The crossed-out words ("things I've ~~done~~ made", "where I've ~~been~~ worked", "maths, ~~only~~ mostly contests", "let's ~~talk~~ build something") are playful corrections. They are hidden from screen readers (`aria-hidden`) and from copy-paste (`user-select: none`).
@@ -49,8 +50,13 @@ The crossed-out words ("things I've ~~done~~ made", "where I've ~~been~~ worked"
 ## Repository layout
 
 ```
+articles/                   the writing, as Markdown (not deployed; tools/build_articles.py turns it into site/article/)
+  figures/<slug>/*.json     figure descriptions for tools/make_figure.py
+  _reference/               LOCAL ONLY (gitignored): the three first drafts, kept as the model for voice and design. Never deploy them
 site/                       deploy this folder
   index.html                all content; regions are <section class="zone">
+  article.html              the list of writing, served at /article (generated)
+  article/<slug>.html       one article, served at /article/<slug> (generated); article/feed.xml is the RSS feed
   cv.pdf                    the live CV link target
   _headers                  Cloudflare headers (security incl. CSP, and caching)
   _redirects                /resume.pdf, /resume, /cv -> /cv.pdf
@@ -62,8 +68,23 @@ site/                       deploy this folder
   assets/fonts/             Shantell Sans, Caveat (OFL): used only for the invisible layout text and as a no-JS fallback
   assets/paper/fibres.png   seamless paper-fibre texture (generated)
   assets/brand/             favicon, apple touch icon, og-image.jpg (1200x630 share image)
+  assets/css/writing.css    the writing pages' styles;  assets/js/writing.js  their small enhancements
+  assets/fonts/suhaan-hand-*.woff2   Suhaan Hand, the writing pages' typeface (generated)
+  assets/ink/               static hand-drawn SVGs for the writing pages: logo, doodles, underlines, highlighter (generated)
+  assets/writing/           share images (og-<slug>.jpg) and each article's figures and screenshots in <slug>/ (generated)
 tools/
-  test_site.py              end-to-end checks (run before every deploy)
+  test_site.py              end-to-end checks of the landing page (run before every deploy)
+  test_writing.py           end-to-end checks of the writing pages, on a copy built with the specimen fixture (run before every deploy)
+  fixtures/                 specimen.md, a test page with every piece an article can use (never deployed), and its figure
+  project-article-playbook.md   how a session turns a project inbox record into a published article
+  inbox/index.html          the source of the project inbox artifact (see "Project articles")
+  build_articles.py         articles/*.md -> site/article*.html, feed, sitemap (stdlib only; --og draws share images;
+                            --out DIR --with DIR builds a throwaway copy that also has other articles, for previews and tests)
+  make_font.py              builds Suhaan Hand from handscript.js (needs fonttools, skia-pathops, brotli, Playwright)
+  make_ink.py               draws assets/ink/ with the landing page's own pens; its HELPERS_JS are those pens (needs Playwright)
+  make_figure.py            draws an article figure (boxes, notes, arrows, labels, doodles) from a JSON description
+  serve.py                  local server that behaves like Cloudflare: clean URLs, _headers (CSP), _redirects (--root DIR for a copy)
+  suhaan-hand-chars.txt     the characters the typeface can draw (written by make_font.py, read by the build and tests)
   make_og_image.py          re-renders the share image from the page
   bundle_single_file.py     optional single-file HTML bundle for previews
 licenses/                   third-party licence texts
@@ -71,7 +92,9 @@ wrangler.jsonc              Cloudflare Worker config: serves ./site as static as
 package.json                only so the Cloudflare build's `npm run build` succeeds (it is a no-op); no dependencies
 ```
 
-Run it locally with `python3 -m http.server 8000 --directory site`, then open http://localhost:8000.
+Run it locally with `python3 tools/serve.py`, then open http://127.0.0.1:8000 (it serves `/article` and `/article/<slug>` the way Cloudflare does, and applies the CSP). The `notebook-preview` launch configuration (port 8001) serves a throwaway copy in `.preview/` that also has the specimen page and the local reference articles.
+
+Python tools that need Playwright, Pillow or fontTools run from the repository's own virtualenv: `.venv/bin/python` (gitignored; recreate with `python3 -m venv .venv && .venv/bin/pip install playwright fonttools skia-pathops brotli pillow && .venv/bin/python -m playwright install chromium`).
 
 ## How the handwriting works
 
@@ -108,6 +131,35 @@ Run it locally with `python3 -m http.server 8000 --directory site`, then open ht
 | `.margin-note` | absolutely positioned gel-pen note (hidden on small screens where noted in CSS) |
 | `.now` | **state class only**: the script adds it to every sticky it finishes at once. Never style a layout class called `.now` (the hero's sticky is `.now-note`) |
 
+## The writing pages (/article)
+
+The list is at `/article` and each article at `/article/<slug>` (the Markdown file's name). They are the same notebook opened flat for reading: the same cream paper, inks and doodles as the landing page, but the text is a real font, so it appears instantly and reads like text.
+
+**Writing an article.** Add `articles/<slug>.md` with front matter (`title`, `date`, `dek`, and optionally `doodle`, `tags`, `updated`, `draft`, and for a project `project`, `built`, `role`, `stack`, `repo`, `site`), then run `python3 tools/build_articles.py` (add `--og` to draw its share image, which needs Playwright) and commit what it writes. The full syntax is in the script's docstring. Beyond Markdown: `^[note]` (a note in the margin; tap-to-open on phones), `==highlight==` (drawn in as it scrolls into view), `~~word~~` (a crossed-out correction), `![alt](src "caption"){.wide}`, `:::sticky` (a pull quote on a sticky note in the margin), code fences with `title="file.js"`, `{.shot}` screenshots (taped in; `.wide`, `.phone`), `:::pair`, `:::numbers` and `:::steps`. The project fields fill a small index card beside the opening (in the right margin on wide screens). `doodle:` names any `site/assets/ink/doodle-<name>.svg`, or is a path to an SVG of the article's own. Every piece is on the specimen page, `tools/fixtures/specimen.md`. Drafts are only built with `--drafts` and are never in the feed or sitemap. The build stops if any page has a character Suhaan Hand cannot draw.
+
+**Design rule: printed versus written.** What a notebook comes printed with is crisp CSS: the red margin line, an index card's red and blue rules, the squared paper under code. What a person adds is hand-drawn SVG: underlines, the highlighter, loops round note numbers, ticks, the squiggle divider. Keep new elements on the right side of that line. Colours: black ink for text, blue for links, italics and notes, red for the margin, dates and corrections, yellow for highlighter and sticky notes. No uppercase labels, no gradients, no glows.
+
+**Layout.** One text column (about 680px) beside the margin line. From 1060px, notes, sticky notes, code and `.wide` figures use a right-hand margin column; from 1320px, articles with three or more sections get a contents list in the left margin that ticks the section being read. Below 720px, the margin line sits 17px from the edge. The column maths lives in the `--pl`, `--pr`, `--nw`, `--ng` and `--tw` variables on `.sheet`.
+
+**Suhaan Hand** (`tools/make_font.py`) is built from `handscript.js` itself: each character's strokes are inked with perfect-freehand (whose outline points are already TrueType's quadratic curves), merged with fontTools `removeOverlaps`, spaced optically (equal white per side, measured in slices; j's hook hangs under the letter before), kerned by collision (To, AV, LT, r.), and saved as four WOFF2 files: regular (ballpoint), italic (gel), bold (felt-tip) and mono (code, with slabs on i/l/r/1 and a dotted zero). Every letter and digit has three versions, and a `calt` feature cycles them so the same letter never appears twice in a row. Scrappiness is turned down to between a quarter and a third of the landing page's. If you change `handscript.js` (or add a character), rebuild the fonts, then bump `?v=` in `writing.css` and `FONT_VERSION` in `build_articles.py`: fonts are cached for a year. `font-display: block` keeps any fallback typeface from showing while the fonts load. (December 2026, fonts v2: `removeOverlaps` used to redraw every glyph at a left side bearing of 0, which put all of a letter's spacing on its right and split "project" into "pro ject"; `make_font.py` now sets the true side bearing first.)
+
+**Ink** (`tools/make_ink.py`) opens the landing page with reduced motion and lifts the logo and doodles exactly as drawn there, then draws the rules, underlines, highlighter, loops, ticks and curl. Masks (`rule.svg`, `under-1..3.svg`) take their colour from CSS; the rest carry their own colour.
+
+**Figures** (`tools/make_figure.py`) are drawn with the same pens from a small JSON description: boxes, circles, sticky notes, arrows (curved, labelled), lines, handwritten labels in ballpoint, gel or felt-tip, underlines and the landing page's doodles. Write `articles/figures/<slug>/<name>.json` and run the script; it writes `site/assets/writing/<slug>/<name>.svg`, cropped to the drawing. The syntax is in its docstring.
+
+**The three first articles** (December 2026, technical write-ups of this site) are **not for the live site**: Suhaan keeps them only as the model for voice and design. They live in `articles/_reference/` (gitignored, with their figures and share images), outside the build. See them with the `notebook-preview` configuration, or `python3 tools/build_articles.py --out .preview --with articles/_reference`.
+
+## Project articles
+
+Each article is about one of Suhaan's projects. The pipeline:
+
+1. **The project inbox** is a private claude.ai artifact (its source is `tools/inbox/index.html`; its link and slug are in Claude's memory, not in this public repository). Suhaan's Claude session on another laptop posts a record to its database (`projects/<id>`: name, repo, blurb, details, links, built, role, stack, angle, screenshots, `status: "new"`), using the copyable prompt on the page; or he adds one with the page's form.
+2. **When he says a project was added**, the main session lists the records with `status` `new`, and starts one session per record (in its own worktree) with the artifact's slug and the record's id, to follow `tools/project-article-playbook.md`.
+3. **That session** marks the record `drafting`, studies the repository and the live product, writes `articles/<slug>.md` in Suhaan's voice with facts only (every claim traceable to the record, the code or the live site), draws its figures, builds, tests and previews it, marks the record `review` and asks Suhaan **"Publish it?"**.
+4. **On his yes** it rebases onto `origin/main`, tests again, pushes to `main` (which deploys), checks the live page and marks the record `published` with its URL.
+
+The first published article also ships the writing pages themselves: until then `/article` is not live.
+
 ## Motion and edge cases (keep these working)
 
 - **The clock.** Each `.zone` builds a timeline (`build()` in `board.js`) the first time it enters the viewport. All steps run on that zone's clock, at `BASE = 3.2`× a natural hand, and faster while the user scrolls quickly. Regions finish in about 0.5–3.7s at rest.
@@ -126,9 +178,12 @@ python tools/test_site.py          # 31 checks, about 3-4 minutes; must end "0 f
 python tools/test_site.py --quick  # skips the phone-size edge cases
 python tools/test_site.py --browser webkit   # Safari's engine (also firefox); `python -m playwright install webkit` first
 python tools/test_site.py --url http://127.0.0.1:8787/   # against `npx wrangler dev`, which applies _headers (tests the CSP)
+python tools/test_writing.py       # the writing pages: 43 checks on a copy with the specimen page, about 30 seconds (also --browser firefox / webkit)
 ```
 
-As handed over, all 31 checks pass: coverage, stroke integrity (live and instant), completion and overflow at 1440/820/390 and with reduced motion, fling/nav/deep link/focus/resize/print/scroll-back, and no console errors.
+`test_writing.py` builds a throwaway copy of `site/` with the specimen page (`tools/fixtures/`), so every piece is tested even before an article exists. It checks that every page loads without console errors (CSP included), that every piece of text is set in Suhaan Hand and every character is one it can draw, no sideways overflow from 320 to 1440px, working links and images (screenshots included), the project card, notes and sticky notes in the margin and clear of each other (and tap-to-open on phones), the contents tick, the highlighter, the feed and the sitemap. Without a browser, it also checks that `site/` holds exactly the real articles: no fixture, nothing from `articles/_reference/`.
+
+As handed over, all 31 landing checks pass: coverage, stroke integrity (live and instant), completion and overflow at 1440/820/390 and with reduced motion, fling/nav/deep link/focus/resize/print/scroll-back, and no console errors.
 
 ## Deploying (Cloudflare Workers, Git-connected)
 
@@ -157,6 +212,7 @@ Done: deployed to suhaanmobhani.com (December 2026); `cv.pdf` is the latest CV (
 
 Browser results: all 31 checks pass in Chromium and Firefox, and in Chromium through `wrangler dev` (real headers and CSP). In headless WebKit the two "fast fling: everything flown past is complete" checks fail, as they did in the site as handed over: headless WebKit runs `requestAnimationFrame` at about 14 frames a second (no display), so the off-screen queue finishes about 0.2–0.4s after the fling instead of during it. Real Safari runs at 60–120Hz; confirm on a device (task 2). The queue now takes about half of each frame (4–24ms) instead of a fixed 8ms, which also helps Low Power Mode (30Hz) and 120Hz screens.
 
+0. **The first project article.** The writing pages go live with the first article Suhaan approves (see "Project articles"). The three first drafts stay local, in `articles/_reference/`.
 1. **`www.suhaanmobhani.com`** has no DNS record. If wanted: add a proxied `www` record and a Redirect Rule on the zone to the apex.
 2. **Real-device check.** Test on a real iPhone (Safari) and Android phone. Watch for:
    - SVG filter cost (`#ink-h`, `#ink-s`, `#ink-d` in index.html) on Safari;
@@ -170,4 +226,4 @@ Browser results: all 31 checks pass in Chromium and Firefox, and in Chromium thr
 5. **Optional:** hashed asset filenames, if you want long cache lifetimes on JS and CSS.
 6. **Optional, from Suhaan:** his own handwriting. If he sends a photo of the alphabet, digits and punctuation, its letterforms can replace the cases in `handscript.js`. Keep the stroke order natural, and keep the variation and scrappiness layers.
 
-After any change: run `python tools/test_site.py`, and `python tools/make_og_image.py` if the hero changed.
+After any change: run `python tools/test_site.py` and `python tools/test_writing.py`, `python tools/make_og_image.py` if the hero changed, and `python tools/build_articles.py` if an article or the page templates changed (`.venv/bin/python` for the ones that need Playwright).

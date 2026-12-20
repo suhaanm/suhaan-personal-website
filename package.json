@@ -4,7 +4,8 @@
   "description": "Suhaan Mobhani's personal site: a static, hand-drawn notebook. site/ is deployed as it is.",
   "scripts": {
     "build": "echo 'No build step: site/ is deployed as it is.'",
-    "dev": "python3 -m http.server 8000 --bind 127.0.0.1 --directory site",
+    "dev": "python3 tools/serve.py --port 8000",
+    "articles": "python3 tools/build_articles.py",
     "test": "python3 tools/test_site.py",
     "deploy": "npx wrangler deploy"
   }
