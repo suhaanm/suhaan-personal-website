@@ -28,7 +28,8 @@ It is live. Your job: keep it working and finish the open tasks at the bottom, w
 | MEng Computing (AI & ML), Imperial College London, 2025 onwards, First Class | CV |
 | Head of Technology (and committee member), Imperial Entrepreneurship Society; building Imperial Foundry | CV (December 2026 version) |
 | IMC Prosperity 4 (2026): 3rd in the UK, 13th in the world, Python trading strategies | CV |
-| AI Specialist intern, Jerpoint Capital, Aug–Sep 2026 (trading systems, internal tools, AI workflows with MCPs) | CV |
+| AI Specialist intern, Jerpoint Capital, Aug–Sep 2026 (trading systems, internal tools, AI workflows with MCPs); then part-time AI Specialist Engineer, Oct 2026 to now | CV; LinkedIn experience (the part-time role) |
+| Incoming Applied AI Engineer intern, Millennium, London, summer 2027 | LinkedIn experience (Incoming Applied AI Engineer Intern) and his December 2026 post ("Next summer I'll be joining Millennium in London") |
 | Fund quant intern, Alchemy Capital, Aug–Sep 2025 | CV |
 | Intern, Hungama (Showdown feature), Jun–Jul 2024 | CV |
 | Weather forecasting patterns paper (logistic regression vs ML), Springer, presented at ICBT Oxford 2024 | CV (link still needed from Suhaan) |
