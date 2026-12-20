@@ -7,7 +7,8 @@
                            site/sitemap.xml           home, the list and every article
 
 The site has no build step on deploy, so run this after editing an article and commit what it writes.
-It uses only the standard library, and it stops if a page has a character the typeface cannot draw.
+It uses only the standard library, and it stops if a page has a character the typeface cannot draw, or if an
+article's prose has a dash in it (see tools/article-style.md, which sets how every article reads).
 
 An article starts with front matter:
 
@@ -656,6 +657,30 @@ def sitemap(arts):
         '  <url><loc>%s</loc><lastmod>%s</lastmod></url>\n' % u for u in urls)
 
 
+HYPE = re.compile(r"\b(revolutionar\w*|seamless\w*|cutting[- ]edge|leverag\w*|delv\w*|robust|game[- ]changer\w*|landscape|"
+                  r"testament|crucial\w*|ultimately|in short|it turns out|here'?s the thing|not just|not only)\b", re.I)
+
+
+def voice(meta, body, where):
+    """the house style (tools/article-style.md): stop on dashes used as punctuation, which read as machine-written,
+    and warn about hype and other set phrases. Code, link targets and image alt text (which may quote someone else's
+    words) are left out; titles, deks, text, notes and captions are checked."""
+    text = re.sub(r'```.*?```', ' ', body, flags=re.S)
+    text = re.sub(r'`[^`\n]*`', ' ', text)
+    text = re.sub(r'!\[[^\]]*\]', '![]', text)
+    text = re.sub(r'\]\([^)\s]*', '](', text)
+    text = re.sub(r'^\s*-{3,}\s*$', ' ', text, flags=re.M)              # a horizontal rule
+    text = '%s\n%s\n%s' % (meta.get('title', ''), meta.get('dek', ''), text)
+    bad = [m.group(0) for m in re.finditer(r'.{0,30}(?:\u2014|\u2013|--).{0,30}', text)]
+    if bad:
+        sys.exit('%s: no dashes in an article (tools/article-style.md). Use a full stop, a comma or brackets:\n  %s'
+                 % (where, '\n  '.join(x.strip() for x in bad[:6])))
+    for m in HYPE.finditer(text):
+        print('style warning: %s: "%s" in "...%s..." (tools/article-style.md)' % (where, m.group(0), text[max(0, m.start() - 30):m.end() + 30].replace('\n', ' ')))
+    if ';' in text:
+        print('style warning: %s: %d semicolon(s); the house style has none' % (where, text.count(';')))
+
+
 def coverage(page, where):
     """every character a reader will see must be one the typeface can draw"""
     text = re.sub(r'<script\b.*?</script>|<style\b.*?</style>|<head\b.*?</head>', '', page, flags=re.S)
@@ -739,6 +764,7 @@ def main():
     arts = []
     for path in sources:
         meta, body = front_matter(path.read_text(), path)
+        voice(meta, body, path)
         if meta.get('draft') and not a.drafts:
             continue
         meta['slug'] = path.stem

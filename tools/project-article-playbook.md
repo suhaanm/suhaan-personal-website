@@ -46,23 +46,21 @@ REF="$MAIN/articles/_reference"    # three local-only articles: the model for vo
 
 ## 3. Write it
 
-Read all three reference articles in `$REF` before you write a word, then write `articles/<slug>.md` the same way.
+**Read `tools/article-style.md` first: it binds every article.** It sets the shape (modelled on the article Suhaan
+chose, https://www.sahilmahendrakar.com/writings/opendive, which you should open and read in a browser), the voice,
+what reads as machine-written, and when a section should be cut. Then write `articles/<slug>.md`. The three local
+drafts in `$REF` only show the notebook's pieces in use; where their voice differs from the style guide, the guide wins.
 
-- **Voice**: first person, Suhaan's. Plain, specific and calm; short paragraphs; the occasional dry aside. Explain
-  *why* as well as *what*; say what was hard and how it was solved; show one real detail (a function, a decision, a
-  bug). British spelling. No hype ("revolutionary", "seamless", "cutting-edge", "leverage", "delve", "game-changer"),
-  no em dashes, no bullet lists where a sentence will do. He is an AI engineer who builds **AI harnesses**: use those
-  words where they are true.
-- **The shape follows the project**, not a template. Usually: an opening paragraph that says what it is and why it
-  exists (it gets the drop cap); then three to five `##` sections (three or more give a contents list on wide
-  screens) on how it works, the interesting hard part, what it is built with and where it stands now. 600 to 1,400 words.
+- **Facts**: every claim from your scratch list. British spelling. Never invent a comparison, a next step or a
+  motivation to fill a slot in the shape: leave the slot out. He is an AI engineer who builds **AI harnesses**: use
+  those words where they are true.
 - **Front matter**:
 
   ```yaml
   ---
-  title: Tutix, an AI tutor you can phone        # sentence case, no full stop
+  title: "Tutix: an AI tutor you can phone"      # the name, a colon, what it is; sentence case, no full stop
   date: 2026-12-20                               # today; update it if publishing slips to another day
-  dek: One sentence that makes someone want to read it. Shown under the title, in the list and on share cards.
+  dek: One sentence on what it does and what makes it different, under about 150 characters.
   doodle: rocket                                 # a site/assets/ink/doodle-<name>.svg, or a path to your own (below)
   tags: [projects, AI]
   project: Tutix                                 # these fill the project card beside the opening:
@@ -74,19 +72,19 @@ Read all three reference articles in `$REF` before you write a word, then write 
   ---
   ```
 
-- **Pieces to choose from.** The syntax is in the docstring of `tools/build_articles.py`, and every piece is on the
-  specimen page, `tools/fixtures/specimen.md`. Use what the content calls for, not all of them:
-  - `^[note]` margin notes for asides (two to four); `==highlight==` for the one or two phrases that matter most;
-    `~~word~~` at most once, for a genuinely playful correction;
-  - one `:::sticky` pull quote: a line from the article itself;
-  - **one to three figures** drawn with `tools/make_figure.py` (how the parts fit, what happens to a request, a before
-    and after): write `articles/figures/<slug>/<name>.json`, run `$PY tools/make_figure.py articles/figures/<slug>/<name>.json`,
-    and embed `![what it shows](/assets/writing/<slug>/<name>.svg "caption"){.wide}`. Label things in plain words and
-    keep to what the code really does. Look at the SVG before you use it;
-  - screenshots: `{.shot}` (taped in), `{.shot .wide}`, `{.shot .phone}` for a phone screen, `:::pair` for two side by side;
-  - `:::numbers` only for numbers with a source; `:::steps` for a real sequence;
-  - one short code excerpt from the repository (about 14 lines at most, each under 64 characters so it fits a phone),
-    with `title="file.py"`.
+- **Pieces.** The syntax is in the docstring of `tools/build_articles.py`, and every piece is on the specimen page,
+  `tools/fixtures/specimen.md`. The style guide says which to use; in short, figures carry the article and the rest
+  are rare:
+  - **figures** drawn with `tools/make_figure.py` (an overview of how it works, a step, a before and after, a chart of
+    real results): write `articles/figures/<slug>/<name>.json`, run `$PY tools/make_figure.py articles/figures/<slug>/<name>.json`,
+    and embed `![what it shows](/assets/writing/<slug>/<name>.svg "caption, only if needed")`. Label things in plain
+    words, keep to what the code really does, keep them about 800 px wide so they read on a phone, and look at the SVG
+    before you use it. A chart's values must all come from a source its caption names;
+  - screenshots: `{.shot}` (taped in), `{.shot .wide}`, `{.shot .phone}` for a phone screen, `:::pair` for two side by
+    side (also right for a before and after);
+  - `:::numbers` only for numbers with a source; lists only for parallel items, each a bold lead and a sentence;
+  - rarely: one or two `^[notes]`, a code excerpt (about 14 lines at most, each under 64 characters), `:::steps`.
+    No `:::sticky`, `~~word~~` or `==highlight==` unless Suhaan asks.
 - **Doodle**: pick the closest of pencil, plane, paper, magnifier, rocket, books, chip, wrench, flask, globe, trophy,
   heart, eye, swirl, spark, weather; or draw one with `make_figure.py` (a few shapes, no words) to
   `site/assets/writing/<slug>/doodle.svg` and set `doodle: /assets/writing/<slug>/doodle.svg`.
@@ -104,7 +102,8 @@ Preview your worktree on its own port, so you never collide with another session
 `for p in $(seq 8101 8199); do lsof -iTCP:$p -sTCP:LISTEN >/dev/null || { echo $p; break; }; done`, add a configuration
 named `article-<slug>` to `.claude/launch.json` that runs `python3 tools/serve.py --port <port>`, and `preview_start` it.
 **Never commit that launch.json change.** Read `/article` and `/article/<slug>` at 1440, 1100, 820 and 390 pixels: the
-opening, the project card, every figure and screenshot, the end. Fix what looks wrong. Look at the share image too
+opening, the project card, every figure and screenshot (are its labels readable at 390?), the end. Fix what looks wrong.
+Then read the Markdown once more, only for flow, against the checklist at the end of `tools/article-style.md`. Look at the share image too
 (`site/assets/writing/og-<slug>.jpg`).
 
 ## 5. Hand it to Suhaan

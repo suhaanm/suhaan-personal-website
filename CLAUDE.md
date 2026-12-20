@@ -77,6 +77,7 @@ tools/
   test_writing.py           end-to-end checks of the writing pages, on a copy built with the specimen fixture (run before every deploy)
   fixtures/                 specimen.md, a test page with every piece an article can use (never deployed), and its figure
   project-article-playbook.md   how a session turns a project inbox record into a published article
+  article-style.md          how every article reads: shape, voice, what to cut (modelled on an article Suhaan chose)
   inbox/index.html          the source of the project inbox artifact (see "Project articles")
   build_articles.py         articles/*.md -> site/article*.html, feed, sitemap (stdlib only; --og draws share images;
                             --out DIR --with DIR builds a throwaway copy that also has other articles, for previews and tests)
@@ -147,7 +148,7 @@ The list is at `/article` and each article at `/article/<slug>` (the Markdown fi
 
 **Figures** (`tools/make_figure.py`) are drawn with the same pens from a small JSON description: boxes, circles, sticky notes, arrows (curved, labelled), lines, handwritten labels in ballpoint, gel or felt-tip, underlines and the landing page's doodles. Write `articles/figures/<slug>/<name>.json` and run the script; it writes `site/assets/writing/<slug>/<name>.svg`, cropped to the drawing. The syntax is in its docstring.
 
-**The three first articles** (December 2026, technical write-ups of this site) are **not for the live site**: Suhaan keeps them only as the model for voice and design. They live in `articles/_reference/` (gitignored, with their figures and share images), outside the build. See them with the `notebook-preview` configuration, or `python3 tools/build_articles.py --out .preview --with articles/_reference`.
+**The three first articles** (December 2026, technical write-ups of this site) are **not for the live site**: Suhaan keeps them only as the model for design. How an article reads (its shape, its voice, and which sections to cut) is set by `tools/article-style.md`, modelled on https://www.sahilmahendrakar.com/writings/opendive, which Suhaan chose in December 2026. The build stops on any dash in an article's prose, which reads as machine-written. They live in `articles/_reference/` (gitignored, with their figures and share images), outside the build. See them with the `notebook-preview` configuration, or `python3 tools/build_articles.py --out .preview --with articles/_reference`.
 
 ## Project articles
 
@@ -155,7 +156,7 @@ Each article is about one of Suhaan's projects. The pipeline:
 
 1. **The project inbox** is a private claude.ai artifact (its source is `tools/inbox/index.html`; its link and slug are in Claude's memory, not in this public repository). Suhaan's Claude session on another laptop posts a record to its database (`projects/<id>`: name, repo, blurb, details, links, built, role, stack, angle, screenshots, `status: "new"`), using the copyable prompt on the page; or he adds one with the page's form.
 2. **When he says a project was added**, the main session lists the records with `status` `new`, and starts one session per record (in its own worktree) with the artifact's slug and the record's id, to follow `tools/project-article-playbook.md`.
-3. **That session** marks the record `drafting`, studies the repository and the live product, writes `articles/<slug>.md` in Suhaan's voice with facts only (every claim traceable to the record, the code or the live site), draws its figures, builds, tests and previews it, marks the record `review` and asks Suhaan **"Publish it?"**.
+3. **That session** marks the record `drafting`, studies the repository and the live product, writes `articles/<slug>.md` in Suhaan's voice with facts only (every claim traceable to the record, the code or the live site), shaped and written as `tools/article-style.md` says, draws its figures, builds, tests and previews it, marks the record `review` and asks Suhaan **"Publish it?"**.
 4. **On his yes** it rebases onto `origin/main`, tests again, pushes to `main` (which deploys), checks the live page and marks the record `published` with its URL.
 
 The first published article also ships the writing pages themselves: until then `/article` is not live.
