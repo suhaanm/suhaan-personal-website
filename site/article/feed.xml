@@ -5,14 +5,14 @@
   <link>https://suhaanmobhani.com/article</link>
   <description>Notes on the things Suhaan Mobhani builds, written out properly.</description>
   <language>en-GB</language>
-  <lastBuildDate>Sun, 20 Dec 2026 06:31:06 +0000</lastBuildDate>
+  <lastBuildDate>Sun, 20 Dec 2026 06:51:55 +0000</lastBuildDate>
   <atom:link href="https://suhaanmobhani.com/article/feed.xml" rel="self" type="application/rss+xml"/>
   <item>
-    <title>Suhaanify, a small model that writes like me</title>
+    <title>Suhaanify: a small model that writes like me</title>
     <link>https://suhaanmobhani.com/article/suhaanify</link>
     <guid isPermaLink="true">https://suhaanmobhani.com/article/suhaanify</guid>
     <pubDate>Sun, 20 Dec 2026 09:00:00 +0000</pubDate>
-    <description>My AI agents write my messages in the same polished voice as everyone else&#x27;s. So I fine-tuned a model on what I wrote before ChatGPT, all on my Mac.</description>
+    <description>A 2B model, fine-tuned on what I wrote before ChatGPT, that rewrites my agents&#x27; drafts in my own voice and runs entirely on my Mac.</description>
   </item>
 </channel>
 </rss>

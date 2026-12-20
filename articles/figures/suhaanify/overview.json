@@ -1,0 +1,22 @@
+{
+  "seed": 9,
+  "items": [
+    {"text": "training, once", "at": [20, 34], "pen": "felt", "size": 28},
+    {"box": [20, 58, 178, 104], "label": "my writing\nbefore\nDec 2022", "size": 26},
+    {"arrow": [[206, 110], [244, 110]], "bend": 0.0},
+    {"box": [252, 58, 160, 104], "label": "cleaned up,\ntypos fixed", "size": 26},
+    {"arrow": [[420, 110], [458, 110]], "bend": 0.0},
+    {"box": [466, 58, 190, 104], "label": "AI drafts and\nbriefs from a\nlocal teacher", "size": 26},
+    {"arrow": [[664, 110], [700, 110]], "bend": 0.0},
+    {"circle": [790, 110, 170, 112], "label": "Qwen3.5-2B\n+ LoRA", "size": 26, "fill": "blue"},
+    {"text": "every draft", "at": [20, 262], "pen": "felt", "size": 28},
+    {"note": [20, 288, 178, 100], "label": "a draft,\nor a brief", "size": 27, "tilt": -2},
+    {"arrow": [[206, 338], [244, 338]], "bend": 0.0},
+    {"box": [252, 290, 160, 96], "label": "six\ncandidates", "size": 26},
+    {"arrow": [[420, 338], [458, 338]], "bend": 0.0},
+    {"box": [466, 290, 190, 96], "label": "local checks\npick one", "size": 26, "fill": "yellow"},
+    {"arrow": [[664, 338], [712, 338]], "bend": 0.0},
+    {"circle": [790, 338, 150, 96], "label": "my voice", "size": 27},
+    {"arrow": [[770, 170], [345, 284]], "bend": -0.12, "color": "blue", "label": "writes them", "size": 24, "labelAt": [392, 244], "align": "left"}
+  ]
+}
