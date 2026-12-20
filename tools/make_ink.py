@@ -17,6 +17,9 @@ lifts the logo and doodles exactly as drawn there, then uses the same libraries 
   site/assets/ink/squiggle.svg          the section divider (pencil)
   site/assets/ink/tick.svg              the tick for the current section in the contents (red)
   site/assets/ink/curl.svg              a curly arrow (red)
+  site/assets/ink/frame.svg             a sketched box, drawn twice over (a border-image: corners fixed, sides stretch)
+  site/assets/ink/loop-1..3.svg         a hand-drawn loop round a word (border-image: the ends fixed, the middle stretches)
+  site/assets/ink/loop-blue.svg         the same loop in blue, over a sky-blue wash, for links drawn as buttons
 
 Article figures (diagrams, labelled sketches) are drawn by tools/make_figure.py, which uses the same pens (HELPERS_JS).
 
@@ -130,6 +133,38 @@ PAGE_JS = r"""
   var tip = cp[cp.length - 1], pre = cp[cp.length - 4], ang = Math.atan2(tip[1] - pre[1], tip[0] - pre[0]);
   var head = line([[tip[0] - Math.cos(ang - .55) * 11, tip[1] - Math.sin(ang - .55) * 11, .5], [tip[0], tip[1], .6], [tip[0] - Math.cos(ang + .6) * 11, tip[1] - Math.sin(ang + .6) * 11, .5]], { size: 2.6, thinning: .4 });
   out['curl.svg'] = svg(80, 62, path(line(cp, { size: 2.6, thinning: .5, start: { taper: 12 } }), C.red) + path(head, C.red));
+
+  // a sketched box, two passes of the pen, for border-image with a slice of 24: each side keeps its thickness however
+  // far it is stretched, because a side only ever stretches along its own length; the corners never stretch
+  function side(x1, y1, x2, y2, seed, size, bow) {
+    var R = rnd(seed), dx = x2 - x1, dy = y2 - y1, L = Math.hypot(dx, dy), ux = dx / L, uy = dy / L, o1 = 2.5 + R() * 3.5, o2 = 1.5 + R() * 4.5, b = (R() - .5) * bow;
+    return line(curve(26, function (t) { var s = -o1 + t * (L + o1 + o2), w = Math.sin(Math.PI * t) * b; return [x1 + ux * s - uy * w, y1 + uy * s + ux * w, .45 + .25 * Math.sin(Math.PI * t)]; }),
+      { size: size, thinning: .45, start: { taper: 9 }, end: { taper: 14 } });
+  }
+  var box1 = [side(12, 12, 108, 12.6, 31, 2.1, 3), side(108.4, 11, 107.6, 108, 32, 2.1, 3), side(109, 107.6, 11, 108.4, 33, 2.1, 3), side(11.8, 109, 12.4, 11, 34, 2.1, 3)].join(' ');
+  var box2 = [side(14.2, 15, 106.6, 13.6, 41, 1.3, 4), side(106, 13.4, 109.4, 105.6, 42, 1.3, 4), side(107, 105.4, 13.2, 106.4, 43, 1.3, 4), side(14.6, 107.8, 13.4, 14.2, 44, 1.3, 4)].join(' ');
+  out['frame.svg'] = svg(120, 120, path(box1, C.black, .88) + path(box2, C.black, .5), ' width="120" height="120"');   // a border-image slices by the file's own size
+  // a loop round a word: a stadium 64 by 34, started on its left end and taken a little past where it began, so the
+  // crossing stays in the left end. As a border-image with a slice of 16, the ends keep their shape, the straight top
+  // and bottom stretch with the word, and the 2-unit middle row (the ends at their widest) stretches with its height
+  function stadium(s, r, lx, rx, cy) {   // s in [0, 1): clockwise from the top of the left end
+    var top = rx - lx, arc = Math.PI * r, per = 2 * top + 2 * arc, d = ((s % 1) + 1) % 1 * per;
+    if (d < top) return [lx + d, cy - r];
+    d -= top; if (d < arc) { var a = -Math.PI / 2 + d / r; return [rx + Math.cos(a) * r, cy + Math.sin(a) * r]; }
+    d -= arc; if (d < top) return [rx - d, cy + r];
+    d -= top; var a2 = Math.PI / 2 + d / r; return [lx + Math.cos(a2) * r, cy + Math.sin(a2) * r];
+  }
+  function loop(seed, color) {
+    var R = rnd(seed), s0 = .9 + R() * .04, run = 1.05 + R() * .02, ph = R() * 6;
+    var P = curve(90, function (t) {
+      var s = s0 + t * run, q = stadium(s, 10.5 + Math.sin(t * 9 + ph) * .4 + t * .7, 16, 48, 17);
+      return [q[0], q[1] + Math.sin(t * 14 + ph) * .3, .42 + .22 * Math.sin(Math.PI * t)];
+    });
+    return path(line(P, { size: 2.2, thinning: .35, start: { taper: 2 }, end: { taper: 5 } }), color);
+  }
+  [11, 23, 37].forEach(function (seed, i) { out['loop-' + (i + 1) + '.svg'] = svg(64, 34, loop(seed, C.black), ' width="64" height="34"'); });
+  var wash = []; for (var k = 0; k < 48; k++) wash.push(stadium(k / 48, 9.2, 16, 48, 17.4));
+  out['loop-blue.svg'] = svg(64, 34, path(INK.outline(wash), '#6eafff', .3) + loop(53, C.blue), ' width="64" height="34"');   // the sky blue of the landing page's doodles
 
   window.__ink = out;
 })();

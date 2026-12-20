@@ -6,7 +6,6 @@ doodle: /assets/writing/specimen/flow.svg
 tags: [test fixture]
 project: The notebook
 built: 2026
-role: everything
 stack: [HTML, CSS, Python]
 repo: suhaanm/suhaan-personal-website
 site: https://suhaanmobhani.com

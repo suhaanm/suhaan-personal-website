@@ -6,7 +6,6 @@ doodle: /assets/writing/suhaanify/doodle.svg
 tags: [projects, AI]
 project: Suhaanify
 built: December 2026
-role: solo engineer
 stack: [Python, MLX, mlx-lm, LoRA, Qwen3.5-2B, scikit-learn, FastAPI, pywebview]
 repo: suhaanm/suhaanify
 ---

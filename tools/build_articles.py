@@ -22,12 +22,11 @@ An article starts with front matter:
   draft: true               # optional: only built with --drafts, and never listed in the feed or sitemap
   ---
 
-An article about a project can add these, which fill a small index card ("the project") beside the opening:
+An article about a project can add these, which are drawn into the margin beside the opening ("the project"):
 
   project: Tutix                    # the project's name
   built: 2026                       # when
-  role: founder, solo engineer      # what Suhaan did
-  stack: [Python, Twilio]           # what it is built with
+  stack: [Python, Twilio]           # what it is built with (each one circled by hand)
   repo: suhaanm/tutix               # GitHub owner/name, or any URL to the code
   site: https://tutix.ai            # where to try it
   doodle: /assets/writing/tutix/doodle.svg   # a doodle can also be a path, e.g. one drawn with tools/make_figure.py
@@ -64,6 +63,7 @@ BASE = 'https://suhaanmobhani.com'
 AUTHOR = 'Suhaan Mobhani'
 CHARS = set((ROOT / 'tools' / 'suhaan-hand-chars.txt').read_text().rstrip('\n')) | set('\n\t')
 FONT_VERSION = '2'          # bump with the ?v= in writing.css whenever tools/make_font.py rebuilds the fonts
+CSS_VERSION = '2'           # bump when writing.css changes in a way the pages depend on, so no page meets an old stylesheet
 MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
 
 
@@ -419,10 +419,10 @@ def head(title, desc, url, image, image_alt, kind, extra=''):
 <link rel="preload" href="/assets/fonts/suhaan-hand-regular.woff2?v=%s" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/suhaan-hand-bold.woff2?v=%s" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/suhaan-hand-italic.woff2?v=%s" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/writing.css">
+<link rel="stylesheet" href="/assets/css/writing.css?c={cv}">
 <script>document.documentElement.classList.add('js');</script>
 {x}</head>
-'''.replace('?v=%s', '?v=' + FONT_VERSION).format(t=esc(title), d=esc(desc), u=esc(url), k=kind, i=esc(image), ia=esc(image_alt), x=extra)
+'''.replace('?v=%s', '?v=' + FONT_VERSION).format(t=esc(title), d=esc(desc), u=esc(url), k=kind, i=esc(image), ia=esc(image_alt), x=extra, cv=CSS_VERSION)
 
 
 def bar(current):
@@ -478,21 +478,41 @@ def project_links(a):
     return out
 
 
+def title_html(t):
+    """A title of the form "Name: what it is" is set as the name, big and highlighted, over the rest in a smaller
+    hand. The colon stays in the text (hidden from the eye), so it reads and copies as the full title."""
+    name, sep, rest = t.partition(': ')
+    if sep and name and rest and len(name) <= 30:
+        return '<span class="t-name">%s<span class="vh">:</span></span> <span class="t-rest">%s</span>' % (esc(name), esc(rest))
+    return '<span class="t-solo">%s</span>' % esc(t)
+
+
+def head_doodle(a):
+    src = doodle_src(a)
+    return '<img class="head-doodle" src="%s" alt="" width="100" height="100">\n    ' % esc(src) if src else ''
+
+
 def slip(a):
-    """the project's facts on a small index card, beside the opening (in the margin on a wide screen)"""
-    rows = []
-    for key, label in (('built', 'built'), ('role', 'role'), ('stack', 'with')):
-        v = a.get(key)
-        if v:
-            rows.append((label, esc(', '.join(v) if isinstance(v, list) else str(v))))
-    for label, url, shown in project_links(a):
-        short = 'GitHub' if label == 'code' and host(url).startswith('github.com/') else shown.split('/')[0]
-        rows.append(('live' if label == 'try it' else label, '<a href="%s" target="_blank" rel="noopener">%s<span aria-hidden="true">\u00a0\u2197</span></a>' % (esc(url), esc(short))))
-    if not rows:
+    """the project's facts, drawn straight onto the page beside the opening (in the margin on a wide screen): its name,
+    when it was built, what it is built with (each one circled by hand) and its links, drawn as buttons"""
+    stack = a.get('stack') or []
+    if isinstance(stack, str):
+        stack = [x.strip() for x in stack.split(',') if x.strip()]
+    links = project_links(a)
+    if not (a.get('built') or stack or links):
         return ''
-    name = esc(a['project']) if a.get('project') else 'the project'
-    return '<aside class="slip" aria-label="About the project"><span class="tape" aria-hidden="true"></span><p class="slip-h">%s</p><dl>%s</dl></aside>' % (
-        name, ''.join('<div><dt>%s</dt><dd>%s</dd></div>' % r for r in rows))
+    out = ['<p class="slip-h">%s</p>' % (esc(a['project']) if a.get('project') else 'the project')]
+    if a.get('built'):
+        out.append('<p class="slip-built"><span>built</span> %s</p>' % esc(str(a['built'])))
+    if stack:
+        out.append('<p class="slip-k">made with</p><ul class="slip-stack" aria-label="Made with">%s</ul>' % ''.join('<li>%s</li>' % esc(x) for x in stack))
+    if links:
+        go = []
+        for label, url, shown in links:
+            text = ('code on GitHub' if host(url).startswith('github.com/') else 'the code') if label == 'code' else shown.split('/')[0]
+            go.append('<a href="%s" target="_blank" rel="noopener">%s<span aria-hidden="true">\u00a0\u2197</span></a>' % (esc(url), esc(text)))
+        out.append('<p class="slip-go">%s</p>' % ''.join(go))
+    return '<aside class="slip" aria-label="About the project">%s</aside>' % ''.join(out)
 
 
 def share_image(a):
@@ -503,9 +523,9 @@ def share_image(a):
 def article_page(a, newer, older):
     r = a['r']
     url = '%s/article/%s' % (BASE, a['slug'])
-    meta = '<time datetime="%s">%s</time> \u00b7 %d min read' % (a['date'].isoformat(), long_date(a['date']), a['minutes'])
+    meta = '<time datetime="%s">%s</time><span class="mins">%d min read</span>' % (a['date'].isoformat(), long_date(a['date']), a['minutes'])
     if a.get('tags'):
-        meta += ' \u00b7 ' + ', '.join(esc(t) for t in a['tags'])
+        meta += '<span class="tags" aria-label="Tags">%s</span>' % ''.join('<span class="tag">%s</span>' % esc(t) for t in a['tags'])
     toc = ''
     if len(r.toc) >= 3:
         toc = '<nav class="toc" aria-label="Contents"><p class="toc-h">contents</p><ol>%s</ol></nav>' % ''.join(
@@ -545,7 +565,7 @@ def article_page(a, newer, older):
 <article class="post">
   <header class="post-head">
     <a class="back" href="/article"><span aria-hidden="true">\u2190</span> all writing</a>
-    <p class="meta">%s%s</p>
+    %s<p class="meta">%s%s</p>
     <h1 class="post-title">%s</h1>
     <p class="dek">%s</p>
     <span class="rule" aria-hidden="true"></span>
@@ -561,7 +581,7 @@ def article_page(a, newer, older):
 </article>
 %s
 </main>
-''' % (meta, ' \u00b7 <b class="draft">draft</b>' if a.get('draft') else '', esc(a['title']), esc(a['dek']), toc, slip(a), a['html'], ends, more_html)
+''' % (head_doodle(a), meta, '<b class="draft">draft</b>' if a.get('draft') else '', title_html(a['title']), esc(a['dek']), toc, slip(a), a['html'], ends, more_html)
     return page + FOOT
 
 

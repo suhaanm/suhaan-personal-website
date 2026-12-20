@@ -104,14 +104,28 @@ b, strong { font-weight: 700; }
 }
 
 /* ---------- an article ---------- */
-.post-head { margin-bottom: clamp(40px, 6vw, 64px); }
+.post-head { position: relative; margin-bottom: clamp(40px, 6vw, 64px); }
 @media (min-width: 1060px) { .post-head { margin-right: calc(-1 * (var(--nw) + var(--ng))); } }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .back { display: inline-flex; gap: .35em; font: italic 400 19px/1.2 var(--hand); color: var(--blue); text-decoration: none; }
 .back span { transition: transform .3s var(--ease); }
 .back:hover span { transform: translateX(-5px); }
-.meta { margin-top: clamp(22px, 3.4vw, 40px); font-size: 16px; color: var(--pencil); }
-.post-title { margin-top: 10px; max-width: 17em; font-weight: 700; font-size: clamp(40px, 5.6vw, 80px); line-height: 1.04; color: var(--ink); text-wrap: balance; }
-.dek { margin-top: 20px; max-width: 30em; font: italic 400 clamp(21px, 2vw, 25px)/1.36 var(--hand); color: var(--blue); text-wrap: pretty; }
+/* the dateline: the date in red, as you would date a page, then the read time and the tags, each circled by hand */
+.meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin-top: clamp(24px, 3.4vw, 40px); font-size: 16px; line-height: 1.3; color: var(--pencil); }
+.meta time { font-style: italic; font-size: 17.5px; color: var(--red); }
+.meta .tags { display: flex; flex-wrap: wrap; gap: 6px 7px; }
+.meta .tag { height: 31px; padding: 0 12px; border: 1px solid transparent; border-image: url("../ink/loop-2.svg") 16 / 13px stretch; font-size: 15px; line-height: 29px; color: var(--ink-2); white-space: nowrap; transform: rotate(-1.2deg); }
+.meta .tag:nth-child(2n) { border-image-source: url("../ink/loop-3.svg"); transform: rotate(1deg); }
+/* the title: "Name: what it is" is set as the name, highlighted, over the rest in a smaller hand (build_articles.title_html) */
+.post-title { margin-top: 22px; color: var(--ink); }
+.t-name { display: inline-block; margin-left: -.12em; padding: 0 .16em .02em .12em; font-weight: 700; font-size: clamp(42px, 4.9vw, 62px); line-height: 1.1;
+  background: url("../ink/mark.svg") 0 82% / 100% 56% no-repeat; }
+.t-rest { display: block; max-width: 22em; margin-top: .32em; font-weight: 400; font-size: clamp(24px, 2.5vw, 33px); line-height: 1.26; text-wrap: balance; }
+.t-solo { display: block; max-width: 17em; font-weight: 700; font-size: clamp(34px, 4.1vw, 54px); line-height: 1.16; text-wrap: balance; }
+.dek { margin-top: 22px; max-width: 32em; font: italic 400 clamp(19px, 1.75vw, 22px)/1.42 var(--hand); color: var(--blue); text-wrap: pretty; }
+/* the article's doodle, beside the title */
+.head-doodle { position: absolute; top: 34px; right: var(--pr); width: clamp(58px, 8.6vw, 116px); height: auto; transform: rotate(-7deg); pointer-events: none; }
+@media (max-width: 719px) { .head-doodle { top: -6px; } .post-title { padding-right: 4px; } }
 .post-head .rule { width: min(100%, 760px); }
 
 /* the contents, in the margin, ticking off the section you are reading */
@@ -240,24 +254,32 @@ b, strong { font-weight: 700; }
 .prose .specimen .small { margin-top: .8em; font-size: .9em; color: var(--soft); }
 
 /* ---------- pieces for writing about a project ---------- */
-/* the project's facts, on an index card clipped beside the opening (in the margin on a wide screen) */
+/* the project's facts, drawn straight onto the page beside the opening (in the margin on a wide screen): a sketched
+   frame, the name underlined in red, the date it was built, what it is made with (each one circled by hand, as you
+   would circle words in a notebook) and its links as hand-drawn buttons. The frame and loops are border-images, so
+   their corners and ends keep their shape at any size (tools/make_ink.py) */
 .prose .slip {
-  position: relative; max-width: 26em; margin: 0 0 2.2em; padding: 0 20px 12px; color: var(--ink-2);
-  font-size: 16.5px; line-height: 30px; background-color: var(--card); box-shadow: var(--shadow); transform: rotate(-.7deg);
-  background-image: linear-gradient(transparent 44px, rgba(211, 48, 43, .5) 44px, rgba(211, 48, 43, .5) 46px, transparent 46px), repeating-linear-gradient(transparent 0 29px, var(--rule-blue) 29px 30px);
-  background-position: 0 0, 0 46px; background-size: 100% 100%, 100% calc(100% - 46px); background-repeat: no-repeat;
+  position: relative; max-width: 25em; margin: 8px 0 2.4em; padding: 14px 16px 16px; color: var(--ink-2); font-size: 15.5px; line-height: 1.4;
+  border: 1px solid transparent; border-image: url("../ink/frame.svg") 24 / 24px / 10px stretch; transform: rotate(-.5deg);
 }
-.prose .slip .tape { top: -13px; width: 92px; margin-left: -46px; transform: rotate(2deg); }
-.slip-h { height: 46px; padding-top: 11px; font-weight: 700; font-size: 21px; line-height: 30px; color: var(--ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.slip dl { margin: 0; }
-.slip dl > div { display: grid; grid-template-columns: 2.7em minmax(0, 1fr); gap: 0 .55em; }
-.slip dt { font-style: italic; color: var(--red); }
-.slip dd { margin: 0; overflow-wrap: break-word; }
-.slip a { display: inline-block; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; vertical-align: bottom; color: var(--blue); text-decoration: none; }
-.slip a:hover { background: url("../ink/mark.svg") 0 62% / 100% 74% no-repeat; }
+.slip-h { font-weight: 700; font-size: 24px; line-height: 1.15; color: var(--ink); overflow-wrap: anywhere; }
+.slip-h::after { content: ""; display: block; width: min(100%, 7.5em); height: 8px; margin-top: 3px; background: url("../ink/under-red.svg") 0 0 / 100% 100% no-repeat; }
+.slip-built { margin-top: 10px; font-style: italic; font-size: 16.5px; color: var(--red); }
+.slip-built span, .slip-k { font-style: italic; font-size: 14.5px; color: var(--pencil); }
+.slip-built span { margin-right: .25em; }
+.slip-k { margin-top: 10px; }
+.prose .slip-stack { display: flex; flex-wrap: wrap; gap: 6px 4px; margin: 6px 0 0 -3px; padding: 0; list-style: none; }
+.prose .slip-stack > li { height: 32px; margin: 0; padding: 0 12px; border: 1px solid transparent; border-image: url("../ink/loop-1.svg") 16 / 13px stretch;
+  font-size: 15px; line-height: 30px; white-space: nowrap; transform: rotate(-1deg); }
+.prose .slip-stack > li::before { display: none; }
+.prose .slip-stack > li:nth-child(3n+2) { border-image-source: url("../ink/loop-2.svg"); transform: rotate(.9deg); }
+.prose .slip-stack > li:nth-child(3n) { border-image-source: url("../ink/loop-3.svg"); transform: rotate(-.3deg); }
+.slip-go { display: flex; flex-wrap: wrap; gap: 8px 10px; margin-top: 16px; }
+.prose .slip-go a { display: inline-block; height: 38px; padding: 0 16px 0 15px; border: 1px solid transparent; border-image: url("../ink/loop-blue.svg") 16 / 15px stretch;
+  background: none; color: var(--blue); font-size: 16px; line-height: 36px; white-space: nowrap; transform: rotate(-.8deg); transition: transform .25s var(--ease); }
+.prose .slip-go a:hover { background: none; transform: rotate(-2.5deg) scale(1.05); }
 @media (min-width: 1060px) {
-  .prose .slip { float: right; clear: right; width: var(--nw); max-width: none; margin: .25em calc(-1 * (var(--nw) + var(--ng))) 1.8em 0; padding: 0 16px 12px; font-size: 15.5px; transform: rotate(1.3deg); }
-  .slip dl > div { grid-template-columns: 2.5em minmax(0, 1fr); }
+  .prose .slip { float: right; clear: right; width: var(--nw); max-width: none; margin: 1em calc(-1 * (var(--nw) + var(--ng))) 2em 0; padding: 12px 12px 14px; transform: rotate(.8deg); }
 }
 
 /* a screenshot, taped in like a photo: a white border, a little crooked */
@@ -404,7 +426,7 @@ b, strong { font-weight: 700; }
   .sheet { padding-top: 0; } .sheet::before { display: none; }
   .sheet > * { max-width: none; padding: 0; }
   .js .sn, .sn, .prose .slip, .prose .sticky { display: block; float: none; width: auto; margin: .4em 0 1em; transform: none; }
-  .prose .slip .tape, .prose .fig.shot .tape { display: none; }
+  .prose .fig.shot .tape { display: none; }
   .sn-ref { display: none; }
   .prose a::after { content: " (" attr(href) ")"; font-size: .8em; color: var(--pencil); }
 }

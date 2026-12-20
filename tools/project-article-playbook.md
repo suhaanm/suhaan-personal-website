@@ -65,7 +65,6 @@ drafts in `$REF` only show the notebook's pieces in use; where their voice diffe
   tags: [projects, AI]
   project: Tutix                                 # these fill the project card beside the opening:
   built: 2026
-  role: founder, solo engineer
   stack: [Python, Twilio]
   repo: suhaanm/tutix                            # owner/name or a URL
   site: https://tutix.ai                         # only if it is live
