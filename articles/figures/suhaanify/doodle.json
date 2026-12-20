@@ -1,0 +1,10 @@
+{
+  "seed": 3,
+  "items": [
+    {"circle": [100, 70, 170, 112], "fill": "yellow", "weight": 2.4},
+    {"line": [[58, 116], [34, 158], [92, 124]], "weight": 2.4},
+    {"line": [[52, 52], [148, 50]], "color": "blue", "weight": 3},
+    {"line": [[46, 74], [152, 73]], "color": "blue", "weight": 3},
+    {"line": [[56, 96], [122, 95]], "color": "blue", "weight": 3}
+  ]
+}

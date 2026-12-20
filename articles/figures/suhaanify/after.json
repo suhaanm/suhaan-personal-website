@@ -1,0 +1,9 @@
+{
+  "seed": 6,
+  "items": [
+    {"box": [20, 20, 445, 58], "label": "Ohh I'm running 15 mins late", "fill": "blue", "size": 30},
+    {"box": [20, 98, 200, 58], "label": "Tube delayed", "fill": "blue", "size": 30},
+    {"box": [20, 176, 118, 58], "label": "Sorry", "fill": "blue", "size": 30},
+    {"box": [20, 254, 400, 96], "label": "Grab a table and I'll come\nas soon as possible", "fill": "blue", "size": 30}
+  ]
+}

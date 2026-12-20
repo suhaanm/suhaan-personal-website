@@ -1,0 +1,26 @@
+{
+  "seed": 7,
+  "items": [
+    {"note": [20, 60, 210, 120], "label": "a draft,\nor a brief", "size": 30, "tilt": -3},
+    {"arrow": [[242, 118], [334, 118]], "bend": -0.2, "label": "samples", "size": 26},
+    {"box": [348, 40, 52, 50], "label": "1", "size": 28},
+    {"box": [410, 40, 52, 50], "label": "2", "size": 28},
+    {"box": [348, 99, 52, 50], "label": "3", "size": 28},
+    {"box": [410, 99, 52, 50], "label": "4", "size": 28},
+    {"box": [348, 158, 52, 50], "label": "5", "size": 28},
+    {"box": [410, 158, 52, 50], "label": "6", "size": 28},
+    {"text": "six candidates", "at": [480, 130], "pen": "gel", "color": "pencil", "size": 26},
+    {"arrow": [[440, 222], [462, 296]], "bend": 0.12},
+    {"arrow": [[300, 296], [354, 222]], "bend": 0.15, "color": "red"},
+    {"text": "a warning left? six more,\nat a lower temperature", "at": [28, 236], "pen": "gel", "color": "red", "size": 24},
+    {"box": [20, 310, 540, 250], "fill": "yellow"},
+    {"text": "local checks", "at": [44, 356], "pen": "felt", "size": 32},
+    {"text": "numbers and names survive", "at": [48, 403], "size": 28},
+    {"text": "the meaning holds (MiniLM, NLI)", "at": [48, 447], "size": 28},
+    {"text": "sounds like me, no AI tells", "at": [48, 491], "size": 28},
+    {"text": "covers the brief, no copying", "at": [48, 535], "size": 28},
+    {"arrow": [[572, 435], [650, 435]], "bend": -0.2, "label": "the best", "size": 26},
+    {"circle": [735, 435, 160, 104], "label": "my voice", "size": 30},
+    {"text": "all on my Mac:\nno API calls", "at": [735, 530], "pen": "gel", "color": "blue", "size": 26, "align": "centre"}
+  ]
+}

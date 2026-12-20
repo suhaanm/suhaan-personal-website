@@ -1,0 +1,435 @@
+{
+ "seed": 11,
+ "items": [
+  {
+   "box": [
+    20,
+    18,
+    28,
+    28
+   ],
+   "fill": "green",
+   "color": "green"
+  },
+  {
+   "text": "my real writing",
+   "at": [
+    60,
+    42
+   ],
+   "size": 27
+  },
+  {
+   "box": [
+    285,
+    18,
+    28,
+    28
+   ],
+   "fill": "red",
+   "color": "red"
+  },
+  {
+   "text": "AI drafts in",
+   "at": [
+    325,
+    42
+   ],
+   "size": 27
+  },
+  {
+   "box": [
+    550,
+    18,
+    28,
+    28
+   ],
+   "fill": "blue",
+   "color": "blue"
+  },
+  {
+   "text": "Suhaanify out",
+   "at": [
+    590,
+    42
+   ],
+   "size": 27
+  },
+  {
+   "text": "share flagged as AI-written",
+   "at": [
+    20,
+    96
+   ],
+   "pen": "gel",
+   "color": "pencil",
+   "size": 26
+  },
+  {
+   "text": "all writing",
+   "at": [
+    280,
+    150
+   ],
+   "pen": "gel",
+   "color": "pencil",
+   "size": 26
+  },
+  {
+   "text": "fakespot",
+   "at": [
+    258,
+    224.0
+   ],
+   "size": 28,
+   "align": "right"
+  },
+  {
+   "box": [
+    280,
+    172,
+    42.0,
+    24
+   ],
+   "fill": "green",
+   "color": "green"
+  },
+  {
+   "text": "7%",
+   "at": [
+    332.0,
+    193
+   ],
+   "size": 24,
+   "color": "green"
+  },
+  {
+   "box": [
+    280,
+    202,
+    360.0,
+    24
+   ],
+   "fill": "red",
+   "color": "red"
+  },
+  {
+   "text": "60%",
+   "at": [
+    650.0,
+    223
+   ],
+   "size": 24,
+   "color": "red"
+  },
+  {
+   "box": [
+    280,
+    232,
+    66.0,
+    24
+   ],
+   "fill": "blue",
+   "color": "blue"
+  },
+  {
+   "text": "11%",
+   "at": [
+    356.0,
+    253
+   ],
+   "size": 24,
+   "color": "blue"
+  },
+  {
+   "text": "Hello-SimpleAI",
+   "at": [
+    258,
+    336.0
+   ],
+   "size": 28,
+   "align": "right"
+  },
+  {
+   "text": "0%",
+   "at": [
+    290.0,
+    305
+   ],
+   "size": 24,
+   "color": "green"
+  },
+  {
+   "box": [
+    280,
+    314,
+    174.0,
+    24
+   ],
+   "fill": "red",
+   "color": "red"
+  },
+  {
+   "text": "29%",
+   "at": [
+    464.0,
+    335
+   ],
+   "size": 24,
+   "color": "red"
+  },
+  {
+   "box": [
+    280,
+    344,
+    6.0,
+    24
+   ],
+   "fill": "blue",
+   "color": "blue"
+  },
+  {
+   "text": "1%",
+   "at": [
+    296.0,
+    365
+   ],
+   "size": 24,
+   "color": "blue"
+  },
+  {
+   "text": "Binoculars-style",
+   "at": [
+    258,
+    448.0
+   ],
+   "size": 28,
+   "align": "right"
+  },
+  {
+   "box": [
+    280,
+    396,
+    30.0,
+    24
+   ],
+   "fill": "green",
+   "color": "green"
+  },
+  {
+   "text": "5%",
+   "at": [
+    320.0,
+    417
+   ],
+   "size": 24,
+   "color": "green"
+  },
+  {
+   "box": [
+    280,
+    426,
+    180.0,
+    24
+   ],
+   "fill": "red",
+   "color": "red"
+  },
+  {
+   "text": "30%",
+   "at": [
+    470.0,
+    447
+   ],
+   "size": 24,
+   "color": "red"
+  },
+  {
+   "box": [
+    280,
+    456,
+    54.0,
+    24
+   ],
+   "fill": "blue",
+   "color": "blue"
+  },
+  {
+   "text": "9%",
+   "at": [
+    344.0,
+    477
+   ],
+   "size": 24,
+   "color": "blue"
+  },
+  {
+   "line": [
+    [
+     280,
+     166
+    ],
+    [
+     280,
+     486
+    ]
+   ],
+   "weight": 2
+  },
+  {
+   "text": "emails and essays only",
+   "at": [
+    280,
+    548
+   ],
+   "pen": "gel",
+   "color": "pencil",
+   "size": 26
+  },
+  {
+   "text": "fakespot",
+   "at": [
+    258,
+    622.0
+   ],
+   "size": 28,
+   "align": "right"
+  },
+  {
+   "box": [
+    280,
+    570,
+    120.0,
+    24
+   ],
+   "fill": "green",
+   "color": "green"
+  },
+  {
+   "text": "20%",
+   "at": [
+    410.0,
+    591
+   ],
+   "size": 24,
+   "color": "green"
+  },
+  {
+   "box": [
+    280,
+    600,
+    486.0,
+    24
+   ],
+   "fill": "red",
+   "color": "red"
+  },
+  {
+   "text": "81%",
+   "at": [
+    776.0,
+    621
+   ],
+   "size": 24,
+   "color": "red"
+  },
+  {
+   "box": [
+    280,
+    630,
+    252.0,
+    24
+   ],
+   "fill": "blue",
+   "color": "blue"
+  },
+  {
+   "text": "42%",
+   "at": [
+    542.0,
+    651
+   ],
+   "size": 24,
+   "color": "blue"
+  },
+  {
+   "text": "Binoculars-style",
+   "at": [
+    258,
+    734.0
+   ],
+   "size": 28,
+   "align": "right"
+  },
+  {
+   "box": [
+    280,
+    682,
+    60.0,
+    24
+   ],
+   "fill": "green",
+   "color": "green"
+  },
+  {
+   "text": "10%",
+   "at": [
+    350.0,
+    703
+   ],
+   "size": 24,
+   "color": "green"
+  },
+  {
+   "box": [
+    280,
+    712,
+    300.0,
+    24
+   ],
+   "fill": "red",
+   "color": "red"
+  },
+  {
+   "text": "50%",
+   "at": [
+    590.0,
+    733
+   ],
+   "size": 24,
+   "color": "red"
+  },
+  {
+   "box": [
+    280,
+    742,
+    90.0,
+    24
+   ],
+   "fill": "blue",
+   "color": "blue"
+  },
+  {
+   "text": "15%",
+   "at": [
+    380.0,
+    763
+   ],
+   "size": 24,
+   "color": "blue"
+  },
+  {
+   "line": [
+    [
+     280,
+     564
+    ],
+    [
+     280,
+     772
+    ]
+   ],
+   "weight": 2
+  }
+ ]
+}
