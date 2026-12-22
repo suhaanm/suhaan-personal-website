@@ -1,37 +1,39 @@
 ---
-title: "Freehold: a bot that learned my board game"
+title: "I always lose at Monopoly, so I trained a bot"
 date: 2026-12-22
-dek: I always lose at Monopoly, so I made my own game and trained a bot that usually beats scripted players.
-doodle: /assets/writing/freehold/doodle.svg
+dek: It learned a Monopoly-style game in seven hours on my laptop, and wins about 80% of three-player games against scripted bots.
+doodle: /assets/writing/monopoly-bot/doodle.svg
 tags: [projects, AI]
-project: Freehold
+project: My Monopoly bot
 built: December 2026
 stack: [C++17, Python, MLX, NumPy, PPO, Gumbel tree search]
 repo: suhaanm/freehold
 ---
-I always lose at Monopoly, so I built a bot that wins. The bot doesn't play Monopoly itself. It plays Freehold, a game I made in the same genre, with its own board, street names, prices, rents and cards.
+My Monopoly bot started out with no strategy at all. After about seven hours of practice on my laptop, it wins 79.9% of three-player games against two copies of the strongest scripted bot I wrote. An even share would be 33%. In games where the dice treat it at least evenly, it wins 98.7%.
 
-I wanted to see how far a small model could get by playing against itself on a laptop. These games are a hard test for that, because the dice decide a lot and the most interesting moves are the deals players make with each other. So I needed a measurement at the end that could tell good play from good dice.
+The game it plays is a Monopoly-style one that I made, with its own board, street names, prices, rents and cards. You still buy streets, build houses, charge rent and try to bankrupt everyone else.
 
-Freehold is the result. It's the game, written as a fast C++ engine, and a neural network with 389,000 parameters that learned to play it from scratch in about seven hours of training on my M2 Max. The same network plays every seat at tables of two, three or four. Against two copies of the strongest scripted bot I wrote, it wins 79.9% of three-player games, where an even share would be 33%.
+I wanted to see how far a small model could get by playing against itself. This kind of game is a hard test for that, because the dice decide a lot and the most interesting moves are the deals players make with each other. So I also needed a way to tell good play from good dice.
+
+The result is a neural network with 389,000 parameters, and a fast C++ engine that runs the game. The same network plays every seat at tables of two, three or four, and it makes its own offers to the other players.
 
 Here are four copies of the network playing each other. Sky has just landed on Kiln Street, where Rose has three houses, and the 1,015 rent takes Rose's forecast chance of winning from 41% to 79%.
 
-![The Freehold board in round 26. The log reads “Sky rolls 2+1: Kiln Street, pays Rose 1,015 rent”. A panel gives each player's cash, deeds and chance of winning: Rose 79%, Sky 21%, Sun 1%, and Mint bankrupt at 0%.](/assets/writing/freehold/board.webp "Round 26 of a game between four copies of the network. The graph is the network's own forecast of who will win."){.shot .wide}
+![The board in round 26. The log reads “Sky rolls 2+1: Kiln Street, pays Rose 1,015 rent”. A panel gives each player's cash, deeds and chance of winning: Rose 79%, Sky 21%, Sun 1%, and Mint bankrupt at 0%.](/assets/writing/monopoly-bot/board.webp "Round 26 of a game between four copies of the network. The graph is the network's own forecast of who will win."){.shot .wide}
 
 In this post I go over how the engine and the network work, how the bot prices a deal, how it was trained, and how much of its record is luck.
 
-## An overview of how Freehold works
+## An overview of how it works
 
 The engine runs hundreds of games at once and stops each one when a player has a choice to make. The network reads the board from that player's seat and returns two things, a score for every legal move and a forecast of each player's chance of winning. Routine moves come straight from the scores. For deals, the engine lists candidates, the network forecasts the game after each one, and the bot offers the best. When games finish, the network learns from who won.
 
-![The engine runs hundreds of games and passes each position to the network. The network returns a move and a forecast of who will win. The forecast is used to price deals, and the move and the deal go back to the engine. Who won is used to train the network.](/assets/writing/freehold/overview.svg)
+![The engine runs hundreds of games and passes each position to the network. The network returns a move and a forecast of who will win. The forecast is used to price deals, and the move and the deal go back to the engine. Who won is used to train the network.](/assets/writing/monopoly-bot/overview.svg)
 
 Each of these steps gets its own section below.
 
 ## Turning the game into an engine
 
-Freehold is played on a board of 40 spaces, with 22 streets in eight districts, four transport lines and two utilities. Players buy the deeds they land on, and a deed that isn't bought goes to an auction where everyone bids once in secret and the winner pays the second-highest bid. Owning a whole district lets you build houses and hotels on it, and the last player who isn't bankrupt wins.
+The board has 40 spaces, with 22 streets in eight districts, four transport lines and two utilities. Players buy the deeds they land on, and a deed that isn't bought goes to an auction where everyone bids once in secret and the winner pays the second-highest bid. Owning a whole district lets you build houses and hotels on it, and the last player who isn't bankrupt wins.
 
 The prices and rents are calculated from a few constants. Prices grow steadily around the board, and rent is a fixed return on what the owner has invested, with the biggest jump at the third house. I checked it against an exact model of where tokens land, so that every district pays back in a similar time.
 
@@ -51,7 +53,7 @@ There are far too many possible trades to give each one its own action. Instead,
 
 Round 14 of the same game shows why deals matter. Mint gave Sky the street called Sluice Gate in return for Hemp Row and 80 in cash. The swap completed a district for each of them, so both forecasts went up, and Rose and Sun paid for it without being part of the deal.
 
-![Chance of winning before and after the swap. Mint goes from 36% to 43% and Sky from 17% to 26%. Rose goes from 13% to 7% and Sun from 35% to 24%.](/assets/writing/freehold/deal.svg "The network's forecasts just before and just after the deal, from media/selfplay.json in the repository.")
+![Chance of winning before and after the swap. Mint goes from 36% to 43% and Sky from 17% to 26%. Rose goes from 13% to 7% and Sun from 35% to 24%.](/assets/writing/monopoly-bot/deal.svg "The network's forecasts just before and just after the deal, from media/selfplay.json in the repository.")
 
 ### Learning what the bots will sign
 
@@ -73,11 +75,11 @@ The search stage added nothing I could measure. Searching during play didn't hel
 
 I measured the final network on games it had never been tuned on, against the shark. Heads-up it wins 90% of games, at three players 79.9%, and at four players 58.0%.
 
-![Win rate against sharks, next to an even share. Two players: 90% against 50%. Three players: 79.9% against 33%. Four players: 58.0% against 25%.](/assets/writing/freehold/winrates.svg "8,000 games each at three and four players and 1,000 at two, from results/sharks_stages.json and results/bots.json in the repository.")
+![Win rate against sharks, next to an even share. Two players: 90% against 50%. Three players: 79.9% against 33%. Four players: 58.0% against 25%.](/assets/writing/monopoly-bot/winrates.svg "8,000 games each at three and four players and 1,000 at two, from results/sharks_stages.json and results/bots.json in the repository.")
 
 Most of the gain after the first stage came from deals. Allowing offers that are slightly bad for the other player added 3 points at three players and 5 at four, and the model of what the bots sign added another 5 and 6. The last training stage added 1.5 points at three players and nothing at four.
 
-![Win rate after each change, at three players and at four. Self-play: 69% and 46%. Search stage: 69% and 46%. Bolder offers: 73% and 52%. Knowing what bots sign: 78% and 58%. Games against bots: 79% and 58%.](/assets/writing/freehold/steps.svg "4,000 games a bar, from results/steps.json. This is a separate, smaller sample than the 8,000 games above, so its last bar is 79.4% where the full measurement is 79.9%.")
+![Win rate after each change, at three players and at four. Self-play: 69% and 46%. Search stage: 69% and 46%. Bolder offers: 73% and 52%. Knowing what bots sign: 78% and 58%. Games against bots: 79% and 58%.](/assets/writing/monopoly-bot/steps.svg "4,000 games a bar, from results/steps.json. This is a separate, smaller sample than the 8,000 games above, so its last bar is 79.4% where the full measurement is 79.9%.")
 
 Part of its record comes from knowing who it's playing. When it isn't told which players are scripted, it wins 73.2% at three players and 51.2% at four.
 
@@ -101,7 +103,7 @@ Nobody told the network how to play, so I looked at 500 four-player games betwee
 
 - **It hasn't been tested against people.** Every result here is against scripted bots I wrote or copies of the network itself.
 - **It still loses.** One in five three-player games against the sharks goes to one of them, and about two in five at four players.
-- **It only knows this game.** The network is tied to Freehold's board and rules, so it can't play Monopoly or any other game.
+- **It only knows this game.** The network is tied to my board and rules, so it can't play official Monopoly.
 
 ## Links
 
