@@ -112,7 +112,7 @@ def main():
                     for _ in range(400):
                         if page.query_selector("#claim"):
                             break
-                        page.evaluate("""a => { const q = document.querySelector(`#ask [data-a="${a}"]`) || document.querySelector('#ask [data-a]'); if (q) q.click(); }""", win["moves"][k])
+                        page.evaluate("""a => { if (document.getElementById('claim')) return; const q = document.querySelector(`#ask [data-a="${a}"]`) || document.querySelector('#ask [data-a]'); if (q) q.click(); }""", win["moves"][k])
                         page.wait_for_timeout(10)
                     page.wait_for_selector("#claim")
                     fits = page.evaluate("() => { const a = document.getElementById('ask'), r = a.getBoundingClientRect(), b = [...a.querySelectorAll('input,.btn')].every(e => { const q = e.getBoundingClientRect(); return q.height >= 44 && q.right <= innerWidth && q.bottom <= innerHeight; }); return b && a.scrollHeight <= a.clientHeight + 2 && r.bottom <= innerHeight + 1; }")

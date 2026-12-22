@@ -281,6 +281,7 @@
   function ask(html) {
     var a = $('ask'), mine = run;
     a.className = 'ask'; a.innerHTML = html;
+    room();
     var first = a.querySelector('.btn.main') || a.querySelector('.btn');
     if (first && !D.querySelector('dialog[open]') && (D.activeElement === D.body || a.contains(D.activeElement) || !D.activeElement)) first.focus({ preventScroll: true });
     return new Promise(function (ok, no) {
@@ -637,6 +638,14 @@
     $('resume').hidden = !saved(); window.scrollTo(0, 0); $('start').focus({ preventScroll: true });
   }
 
+  // A long prompt on a small phone: the board shrinks a little, so the prompt never has to scroll.
+  function room() {
+    var g = $('game'), a = $('ask');
+    if (!g.classList.contains('compact') || !g.classList.contains('tall')) return;
+    sized();
+    var over = a.scrollHeight - a.clientHeight;
+    if (over > 0) g.style.setProperty('--b', Math.max(180, parseInt(g.style.getPropertyValue('--b'), 10) - over - 2) + 'px');
+  }
   // Fit the whole table on one screen: the biggest square board that leaves room for the panel.
   function sized() {
     var g = $('game'), w = g.clientWidth, h = innerHeight, wide = w > h * 1.02, b, side = 0, compact;

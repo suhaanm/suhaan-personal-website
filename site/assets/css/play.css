@@ -59,7 +59,8 @@
 .game.wide { grid-template: 50px var(--b) / var(--b) minmax(0, var(--s)); column-gap: 26px; }
 .game.tall { grid-template: 50px var(--b) minmax(0, 1fr) / var(--b); row-gap: 0; align-content: stretch; }
 .game.tall:not(.compact) .side { grid-template-columns: 1fr 1fr; gap: 24px; padding-top: 14px; }
-.game.tall.compact { grid-template-rows: 48px auto var(--b) minmax(0, 1fr); }
+.game.tall.compact { grid-template: 48px auto var(--b) minmax(0, 1fr) / minmax(0, 560px); }
+.game.tall.compact .board { justify-self: center; }
 .game.tall.compact .side { display: contents; }
 .game.tall.compact .players { order: -1; }
 .game.tall.compact .game-bar { order: -2; }
@@ -119,6 +120,7 @@
 .compact .ask { align-self: start; max-height: 100%; min-width: 0; max-width: none; margin-top: 10px; padding: 13px 16px 15px; overflow: auto; background: var(--note); box-shadow: var(--shadow); text-align: center; }
 .compact .ask.wait { background: none; box-shadow: none; }
 .compact .ask h2 { font-size: 21px; } .compact .ask p { font-size: 16px; }
+.compact .swap { font-size: 16.5px; line-height: 1.28; margin-top: 6px; } .compact .swap dt { white-space: nowrap; }
 .compact .ask .row { gap: 8px; margin-top: 10px; } .compact .ask .row .btn { flex: 1 1 0; min-width: 0; padding-inline: 8px; }
 .bid { display: flex; align-items: center; gap: 12px; margin: 12px auto 0; max-width: 340px; }
 .bid input { flex: 1; min-width: 0; height: 44px; margin: 0; background: none; -webkit-appearance: none; appearance: none; cursor: grab; }
