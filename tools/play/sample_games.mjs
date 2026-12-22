@@ -4,7 +4,7 @@ import { load, botChoice, head } from './node_engine.mjs';
 const e = load(), base = process.argv[2], bots = +process.argv[3];
 let win, loss;
 for (let n = 0; n < 15 && !(win && loss); n++) {
-  const g = await (await fetch(base + '/api/game', { method: 'POST', headers: { 'CF-Connecting-IP': '7.7.7.' + bots, Connection: 'close' } })).json();
+  const g = await (await fetch(base + '/api/game', { method: 'POST', headers: { Connection: 'close', ...(base.includes('127.0.0.1') && { 'CF-Connecting-IP': '7.7.7.' + bots }) } })).json();
   e.new_game(bots + 1, ...g.seed, 200);
   const moves = []; let save;
   for (;;) {
