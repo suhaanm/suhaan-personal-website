@@ -54,7 +54,7 @@ class Handler(http.server.SimpleHTTPRequestHandler):
         url = urllib.parse.urlsplit(self.path)
         path = posixpath.normpath(urllib.parse.unquote(url.path)) + ('/' if url.path.endswith('/') and url.path != '/' else '')
         q = ('?' + url.query) if url.query else ''
-        self.asked = path   # headers match the address asked for (/play), not the file served (/play.html)
+        self.asked = path   # headers match the address asked for (/play/monopoly-bot), not the file served
         if path in self.redirects:
             to, code = self.redirects[path]; return self.redirect(to, code)
         rel = path.lstrip('/')

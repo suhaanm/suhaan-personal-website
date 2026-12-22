@@ -57,7 +57,7 @@ site/                       deploy this folder
   index.html                all content; regions are <section class="zone">
   article.html              the list of writing, served at /article (generated)
   article/<slug>.html       one article, served at /article/<slug> (generated); article/feed.xml is the RSS feed
-  play.html                 /play: a game against the Monopoly bot, all in the visitor's browser (see "The game")
+  play/monopoly-bot.html    /play/monopoly-bot: a game against the Monopoly bot, all in the visitor's browser (see "The game")
   cv.pdf                    the live CV link target
   _headers                  Cloudflare headers (security incl. CSP, and caching)
   _redirects                /resume.pdf, /resume, /cv -> /cv.pdf
@@ -155,7 +155,9 @@ The list is at `/article` and each article at `/article/<slug>` (the Markdown fi
 
 **The three first articles** (December 2026, technical write-ups of this site) are **not for the live site**: Suhaan keeps them only as the model for design. How an article reads (its shape, its voice, and which sections to cut) is set by `tools/article-style.md`, modelled on https://www.sahilmahendrakar.com/writings/opendive, which Suhaan chose in December 2026. The build stops on any dash in an article's prose, which reads as machine-written. They live in `articles/_reference/` (gitignored, with their figures and share images), outside the build. See them with the `notebook-preview` configuration, or `python3 tools/build_articles.py --out .preview --with articles/_reference`.
 
-## The game (/play)
+## The game (/play/monopoly-bot)
+
+There is no `/play` page and no redirect from it, at Suhaan's request.
 
 Visitors play the bot from the Monopoly article. Call it "my bot" or "my Monopoly-style bot": never name the playable game "Monopoly" (trademark) or "Freehold" (Suhaan's wish).
 
@@ -164,7 +166,7 @@ Visitors play the bot from the Monopoly article. Call it "my bot" or "my Monopol
 - **One screen, no scrolling.** `sized()` in `play.js` finds the biggest square board that leaves room for the rest, and sets `.wide`/`.tall` and `.compact`. On big screens the prompt sits in the middle of the board under the dice, with recent events fading below it; on small ones it is a sticky note under or beside the board. Deals, deeds and the menu are windows. The layout follows richup.io, at Suhaan's request.
 - **One prompt per decision.** The engine asks for a deal and then for building as two steps; `askTurn()` shows them as one.
 - Deals need three players still in the game, so one-on-one games have none.
-- `_headers` allows WebAssembly (`'wasm-unsafe-eval'`) on `/play` only. If the site-wide CSP changes, change the `/play` copy too.
+- `_headers` allows WebAssembly (`'wasm-unsafe-eval'`) on `/play/monopoly-bot` only. If the site-wide CSP changes, change that copy too.
 - Rebuild: `EMXX=<em++> tools/play/build.sh`; board data: `python3 tools/play/export_board.py <freehold repo>`.
 
 ## Project articles

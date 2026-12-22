@@ -54,7 +54,7 @@ def play(browser_name, base, size, bots, seed, shots):
         page.on("console", lambda m: errs.append(m.text) if m.type == "error" else None)
         page.add_init_script(FAST)
         page.set_default_timeout(6000)
-        page.goto(base + "/play")
+        page.goto(base + "/play/monopoly-bot")
         page.wait_for_selector("#start:not([disabled])", timeout=20000)
 
         def shot(name):
@@ -147,13 +147,13 @@ def basics(browser_name, base, shots):
     out = []
     with sync_playwright() as pw:
         br = getattr(pw, browser_name).launch()
-        r = br.new_context().request.get(base + "/play").headers.get("content-security-policy", "")
+        r = br.new_context().request.get(base + "/play/monopoly-bot").headers.get("content-security-policy", "")
         home = br.new_context().request.get(base + "/").headers.get("content-security-policy", "")
-        out.append(("only /play may run WebAssembly", r.count("wasm-unsafe-eval") == 1 and "wasm-unsafe-eval" not in home, r[:80]))
+        out.append(("only the game's page may run WebAssembly", r.count("wasm-unsafe-eval") == 1 and "wasm-unsafe-eval" not in home, r[:80]))
         for size, (w, h) in SIZES.items():
             page = br.new_page(viewport=dict(width=w, height=h))
             page.add_init_script(FAST)
-            page.goto(base + "/play")
+            page.goto(base + "/play/monopoly-bot")
             page.wait_for_selector("#start:not([disabled])")
             fonts = page.evaluate("async () => { await document.fonts.ready; return [...document.querySelectorAll('main *')].filter(e => e.innerText && !getComputedStyle(e).fontFamily.replace(/[\"']/g, '').startsWith('Suhaan Hand')).length; }")
             page.focus("#start")

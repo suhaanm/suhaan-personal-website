@@ -8,7 +8,7 @@ project: My Monopoly bot
 built: December 2026
 stack: [C++17, Python, MLX, NumPy, PPO, Gumbel tree search]
 repo: suhaanm/freehold
-site: https://suhaanmobhani.com/play
+site: https://suhaanmobhani.com/play/monopoly-bot
 ---
 My Monopoly bot started out with no strategy at all. After about seven hours of practice on my laptop, it wins 79.9% of three-player games against two copies of the strongest scripted bot I wrote. An even share would be 33%. In games where the dice treat it at least evenly, it wins 98.7%.
 
@@ -110,6 +110,6 @@ Nobody told the network how to play, so I looked at 500 four-player games betwee
 
 - [The code on GitHub](https://github.com/suhaanm/freehold), with the trained networks and every result, under the MIT licence.
 - [A full game on video](https://github.com/suhaanm/freehold/blob/main/media/selfplay.mp4), the one shown above from start to finish.
-- [Play against it](/play) in your browser.
+- [Play against it](/play/monopoly-bot) in your browser.
 - [Playing against it](https://github.com/suhaanm/freehold#quick-start) in the terminal, on a Mac with Apple silicon.
 - [How the model works](https://github.com/suhaanm/freehold/blob/main/docs/model.md), in detail, and [the rules of the game](https://github.com/suhaanm/freehold/blob/main/docs/rules.md).

@@ -35,7 +35,7 @@
   Cache-Control: public, max-age=3600, must-revalidate
 
 # only the game may run WebAssembly: drop the site-wide policy here and set the same one plus 'wasm-unsafe-eval'
-/play
+/play/monopoly-bot
   ! Content-Security-Policy
   Content-Security-Policy: default-src 'self'; script-src 'self' 'wasm-unsafe-eval' 'sha256-/x7W7R75k8Roq0WaVRQX9blP4OufE5xbAdzklGxsgpw='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
 
