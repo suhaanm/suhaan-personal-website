@@ -57,6 +57,7 @@ site/                       deploy this folder
   index.html                all content; regions are <section class="zone">
   article.html              the list of writing, served at /article (generated)
   article/<slug>.html       one article, served at /article/<slug> (generated); article/feed.xml is the RSS feed
+  play.html                 /play: a game against the Monopoly bot, all in the visitor's browser (see "The game")
   cv.pdf                    the live CV link target
   _headers                  Cloudflare headers (security incl. CSP, and caching)
   _redirects                /resume.pdf, /resume, /cv -> /cv.pdf
@@ -70,11 +71,15 @@ site/                       deploy this folder
   assets/brand/             favicon, apple touch icon, og-image.jpg (1200x630 share image)
   assets/css/writing.css    the writing pages' styles;  assets/js/writing.js  their small enhancements
   assets/fonts/suhaan-hand-*.woff2   Suhaan Hand, the writing pages' typeface (generated)
+  assets/css/play.css, assets/js/play.js   the game's layout, board, prompts;  assets/js/play-board.js  its board data (generated)
+  assets/play/              the game's engine (WebAssembly, with and without SIMD) and the bot's weights (generated, cached for a year)
   assets/ink/               static hand-drawn SVGs for the writing pages: logo, doodles, underlines, highlighter (generated)
   assets/writing/           share images (og-<slug>.jpg) and each article's figures and screenshots in <slug>/ (generated)
 tools/
   test_site.py              end-to-end checks of the landing page (run before every deploy)
   test_writing.py           end-to-end checks of the writing pages, on a copy built with the specimen fixture (run before every deploy)
+  test_play.py              whole games against the bot at seven screen sizes, played through the page (run before every deploy)
+  play/                     the game's engine source, build script, weight packer and the checks against the original bot
   fixtures/                 specimen.md, a test page with every piece an article can use (never deployed), and its figure
   project-article-playbook.md   how a session turns a project inbox record into a published article
   article-style.md          how every article reads: shape, voice, what to cut (modelled on an article Suhaan chose)
@@ -150,6 +155,18 @@ The list is at `/article` and each article at `/article/<slug>` (the Markdown fi
 
 **The three first articles** (December 2026, technical write-ups of this site) are **not for the live site**: Suhaan keeps them only as the model for design. How an article reads (its shape, its voice, and which sections to cut) is set by `tools/article-style.md`, modelled on https://www.sahilmahendrakar.com/writings/opendive, which Suhaan chose in December 2026. The build stops on any dash in an article's prose, which reads as machine-written. They live in `articles/_reference/` (gitignored, with their figures and share images), outside the build. See them with the `notebook-preview` configuration, or `python3 tools/build_articles.py --out .preview --with articles/_reference`.
 
+## The game (/play)
+
+Visitors play the bot from the Monopoly article. Call it "my bot" or "my Monopoly-style bot": never name the playable game "Monopoly" (trademark) or "Freehold" (Suhaan's wish).
+
+- **Everything runs on the visitor's device.** `tools/play/play.cpp` holds the rules (unchanged copies from github.com/suhaanm/freehold in `tools/play/engine/`) and the network's forward pass, compiled to WebAssembly. No game is sent or recorded; an unfinished one is kept in `localStorage`.
+- **It is the same bot.** `tools/play/check_parity.py` compares the native build with the original MLX bot, and `check_wasm.mjs` replays those games through both compiled engines. Rerun both after any change to `play.cpp` or the weights, then bump `?v=` in `play.js` (the files are cached for a year).
+- **One screen, no scrolling.** `sized()` in `play.js` finds the biggest square board that leaves room for the rest, and sets `.wide`/`.tall` and `.compact`. On big screens the prompt sits in the middle of the board under the dice, with recent events fading below it; on small ones it is a sticky note under or beside the board. Deals, deeds and the menu are windows. The layout follows richup.io, at Suhaan's request.
+- **One prompt per decision.** The engine asks for a deal and then for building as two steps; `askTurn()` shows them as one.
+- Deals need three players still in the game, so one-on-one games have none.
+- `_headers` allows WebAssembly (`'wasm-unsafe-eval'`) on `/play` only. If the site-wide CSP changes, change the `/play` copy too.
+- Rebuild: `EMXX=<em++> tools/play/build.sh`; board data: `python3 tools/play/export_board.py <freehold repo>`.
+
 ## Project articles
 
 Each article is about one of Suhaan's projects. The pipeline:
@@ -179,6 +196,7 @@ python tools/test_site.py          # 31 checks, about 3-4 minutes; must end "0 f
 python tools/test_site.py --quick  # skips the phone-size edge cases
 python tools/test_site.py --browser webkit   # Safari's engine (also firefox); `python -m playwright install webkit` first
 python tools/test_site.py --url http://127.0.0.1:8787/   # against `npx wrangler dev`, which applies _headers (tests the CSP)
+python tools/test_play.py          # the game: 17 checks, eight whole games, under a minute (also --browser firefox / webkit)
 python tools/test_writing.py       # the writing pages: 43 checks on a copy with the specimen page, about 30 seconds (also --browser firefox / webkit)
 ```
 
@@ -227,4 +245,4 @@ Browser results: all 31 checks pass in Chromium and Firefox, and in Chromium thr
 5. **Optional:** hashed asset filenames, if you want long cache lifetimes on JS and CSS.
 6. **Optional, from Suhaan:** his own handwriting. If he sends a photo of the alphabet, digits and punctuation, its letterforms can replace the cases in `handscript.js`. Keep the stroke order natural, and keep the variation and scrappiness layers.
 
-After any change: run `python tools/test_site.py` and `python tools/test_writing.py`, `python tools/make_og_image.py` if the hero changed, and `python tools/build_articles.py` if an article or the page templates changed (`.venv/bin/python` for the ones that need Playwright).
+After any change: run `python tools/test_site.py`, `python tools/test_writing.py` and `python tools/test_play.py`, `python tools/make_og_image.py` if the hero changed, and `python tools/build_articles.py` if an article or the page templates changed (`.venv/bin/python` for the ones that need Playwright).

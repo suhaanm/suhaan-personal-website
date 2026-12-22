@@ -474,7 +474,7 @@ def project_links(a):
         url = a['repo'] if re.match(r'https?://', a['repo']) else 'https://github.com/' + a['repo'].strip('/')
         out.append(('code', url, host(url)))
     if a.get('site'):
-        out.append(('try it', a['site'], host(a['site'])))
+        out.append(('try it', a['site'], 'play against it' if a['site'] == BASE + '/play' else host(a['site'])))
     return out
 
 
@@ -671,7 +671,7 @@ def feed(arts):
 
 def sitemap(arts):
     today = datetime.date.today().isoformat()
-    urls = [(BASE + '/', today), (BASE + '/article', (arts[0]['date'].isoformat() if arts else today))]
+    urls = [(BASE + '/', today), (BASE + '/article', (arts[0]['date'].isoformat() if arts else today)), (BASE + '/play', today)]
     urls += [('%s/article/%s' % (BASE, a['slug']), (a.get('updated') or a['date']).isoformat()) for a in arts]
     return '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n%s</urlset>\n' % ''.join(
         '  <url><loc>%s</loc><lastmod>%s</lastmod></url>\n' % u for u in urls)

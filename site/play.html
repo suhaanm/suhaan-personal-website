@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en-GB" data-theme="cream">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Play my Monopoly-style bot · Suhaan Mobhani</title>
+<meta name="description" content="Take on the bot Suhaan Mobhani trained to play a Monopoly-style board game. It runs entirely in your browser.">
+<link rel="canonical" href="https://suhaanmobhani.com/play">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Suhaan Mobhani">
+<meta property="og:url" content="https://suhaanmobhani.com/play">
+<meta property="og:title" content="Play my Monopoly-style bot">
+<meta property="og:description" content="I always lose at Monopoly, so I trained a bot. See if you can beat it.">
+<meta property="og:image" content="https://suhaanmobhani.com/assets/writing/og-monopoly-bot.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f6eedc">
+<link rel="icon" href="/assets/brand/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/suhaan-hand-regular.woff2?v=2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/suhaan-hand-bold.woff2?v=2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/suhaan-hand-italic.woff2?v=2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/writing.css?c=2">
+<link rel="stylesheet" href="/assets/css/play.css?c=1">
+</head>
+<body class="play-page">
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <a class="brand" href="/" aria-label="Suhaan Mobhani, home"><img class="brand-mark" src="/assets/ink/logo.svg" alt="" width="21" height="30"><span>suhaan’s notebook</span></a>
+  <nav class="nav" aria-label="Site"><a href="/">home</a><a href="/article">writing</a><a class="cv-tag" href="/cv.pdf" target="_blank" rel="noopener">my CV ↗</a></nav>
+</header>
+<main id="main" class="table-top">
+  <header class="intro">
+    <div class="intro-words">
+      <h1>play my bot</h1>
+      <p class="lede">I always lose at Monopoly, so I trained a bot. Now it’s your turn.</p>
+      <p>This is a Monopoly-style game I made, with its own streets and rules. The bot learned it by playing itself, and it’s running right here in your browser.</p>
+      <form class="deal-in" id="setup">
+        <fieldset>
+          <legend>how many bots?</legend>
+          <label><input type="radio" name="bots" value="1"><span>one</span></label>
+          <label><input type="radio" name="bots" value="2" checked><span>two</span></label>
+          <label><input type="radio" name="bots" value="3"><span>three</span></label>
+        </fieldset>
+        <p class="setup-note" id="setup-note">With two or more bots, you can make deals.</p>
+        <p class="go"><button class="btn main" id="start" type="submit" disabled>waking the bot up…</button> <button class="btn" id="resume" type="button" hidden>carry on my last game</button></p>
+      </form>
+      <p class="more"><a href="/article/monopoly-bot">how I trained it</a></p>
+    </div>
+    <details class="rules" open>
+      <summary>how to play</summary>
+      <ul>
+        <li><b>Buy</b> the streets you land on. Anything you turn down goes to auction.</li>
+        <li><b>Auctions</b> are secret. Everyone bids once, and the winner pays the second-highest bid.</li>
+        <li><b>Build</b> once you own a whole district. The third house is the big jump in rent.</li>
+        <li><b>Deal</b> once a turn, after you move, while three or more players are left.</li>
+        <li><b>Win</b> by being the last one who isn’t bankrupt.</li>
+      </ul>
+    </details>
+  </header>
+  <noscript><p class="noscript">The game needs JavaScript. You can still <a href="/article/monopoly-bot">read how the bot works</a>.</p></noscript>
+  <section class="game" id="game" aria-label="The game" hidden>
+    <header class="game-bar">
+      <a class="home" href="/" aria-label="Suhaan’s notebook, home"><img src="/assets/ink/logo.svg" alt="" width="19" height="27"></a>
+      <p class="round" id="round"></p>
+      <label class="switch"><input type="checkbox" id="mind"><span class="box" aria-hidden="true"></span> <span class="long">what the bot thinks</span><span class="short">bot’s view</span></label>
+      <button class="plain" id="menu" type="button">menu</button>
+    </header>
+    <div class="board" id="board">
+      <div class="centre" id="centre">
+        <div class="dice" id="dice" aria-hidden="true"></div>
+        <section class="ask" id="ask" aria-label="Your move" tabindex="-1"></section>
+        <ol class="log" id="log" aria-live="polite" aria-label="What’s happened"></ol>
+      </div>
+    </div>
+    <div class="side" id="side">
+      <section class="players" id="players" aria-label="Players"></section>
+      <figure class="chart" id="chart" hidden><figcaption>chance of winning, as the bot sees it</figcaption><div></div></figure>
+      <section class="mine" id="mine" aria-label="Your deeds"></section>
+    </div>
+  </section>
+</main>
+<dialog class="window" id="sheet" aria-labelledby="sheet-name"></dialog>
+<dialog class="deed" id="deed" aria-labelledby="deed-name"></dialog>
+<footer class="foot">
+  <img class="foot-mark" src="/assets/ink/logo.svg" alt="" width="18" height="26">
+  <p><a href="/">home</a> · <a href="/article">writing</a> · <a href="mailto:suhaan@mobhani.com">suhaan@mobhani.com</a></p>
+  <p class="legal">© 2026 Suhaan Mobhani</p>
+</footer>
+<script src="/assets/js/vendor/rough.js" defer></script>
+<script src="/assets/js/play-board.js?c=1" defer></script>
+<script src="/assets/js/play.js?c=1" defer></script>
+</body>
+</html>

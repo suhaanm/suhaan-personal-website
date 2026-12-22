@@ -22,6 +22,8 @@ def load_headers():
             continue
         if not line[0].isspace():
             cur = (line.strip(), []); rules.append(cur)
+        elif cur and line.strip().startswith('! '):   # "! Name" removes a header an earlier rule set
+            cur[1].append(('!', line.strip()[2:].strip()))
         elif cur and ':' in line:
             k, _, v = line.strip().partition(':'); cur[1].append((k.strip(), v.strip()))
     return rules
@@ -52,6 +54,7 @@ class Handler(http.server.SimpleHTTPRequestHandler):
         url = urllib.parse.urlsplit(self.path)
         path = posixpath.normpath(urllib.parse.unquote(url.path)) + ('/' if url.path.endswith('/') and url.path != '/' else '')
         q = ('?' + url.query) if url.query else ''
+        self.asked = path   # headers match the address asked for (/play), not the file served (/play.html)
         if path in self.redirects:
             to, code = self.redirects[path]; return self.redirect(to, code)
         rel = path.lstrip('/')
@@ -70,12 +73,16 @@ class Handler(http.server.SimpleHTTPRequestHandler):
         return True
 
     def end_headers(self):
-        p = urllib.parse.urlsplit(self.path).path
+        p, out = getattr(self, 'asked', urllib.parse.urlsplit(self.path).path), []
         for pattern, hs in self.headers_rules:
             if fnmatch.fnmatch(p, pattern):
                 for k, v in hs:
-                    if k.lower() != 'cache-control':   # locally, never cache: every reload shows the latest build
-                        self.send_header(k, v)
+                    if k == '!':
+                        out = [h for h in out if h[0].lower() != v.lower()]
+                    elif k.lower() != 'cache-control':   # locally, never cache: every reload shows the latest build
+                        out.append((k, v))
+        for k, v in out:
+            self.send_header(k, v)
         self.send_header('Cache-Control', 'no-store')
         super().end_headers()
 
@@ -86,6 +93,11 @@ class Handler(http.server.SimpleHTTPRequestHandler):
     def do_HEAD(self):
         if self.route() is True:
             super().do_HEAD()
+
+
+class Server(http.server.ThreadingHTTPServer):
+    request_queue_size = 128   # the default of 5 drops connections when several test browsers load at once
+    daemon_threads = True
 
 
 def use_root(path):
@@ -105,7 +117,7 @@ def main():
     if a.root:
         use_root(a.root)
     Handler.extensions_map['.woff2'] = 'font/woff2'
-    httpd = http.server.ThreadingHTTPServer((a.bind, a.port), functools.partial(Handler, directory=str(SITE)))
+    httpd = Server((a.bind, a.port), functools.partial(Handler, directory=str(SITE)))
     print('Serving %s at http://%s:%d/ (clean URLs, _headers and _redirects applied)' % (a.root or 'site/', a.bind, a.port), flush=True)
     try:
         httpd.serve_forever()

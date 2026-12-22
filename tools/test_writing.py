@@ -81,7 +81,7 @@ def start(root):
 
     class Quiet(serve.Handler):
         def log_message(self, *a): pass
-    httpd = http.server.ThreadingHTTPServer(('127.0.0.1', 0), functools.partial(Quiet, directory=str(serve.SITE)))
+    httpd = serve.Server(('127.0.0.1', 0), functools.partial(Quiet, directory=str(serve.SITE)))
     httpd.handle_error = lambda *a: None   # a browser dropping a request it no longer needs is not a failure
     threading.Thread(target=httpd.serve_forever, daemon=True).start()
     return httpd, 'http://127.0.0.1:%d' % httpd.server_address[1]
