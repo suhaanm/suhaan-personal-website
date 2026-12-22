@@ -1,6 +1,6 @@
 # Suhaan's notebook: handoff brief for Claude Code
 
-This is the personal site of **Suhaan Mobhani** (AI engineer, founder of Tutix), served at **https://suhaanmobhani.com** by a **Cloudflare Worker with static assets** (`suhaan-personal-website`). It is a static site with no build step: the `site/` folder is deployed as it is.
+This is the personal site of **Suhaan Mobhani** (AI engineer, founder of Tutix), served at **https://suhaanmobhani.com** by a **Cloudflare Worker with static assets** (`suhaan-personal-website`). Apart from the game's leaderboard (`worker/`), it is a static site with no build step: the `site/` folder is deployed as it is.
 
 The design is an endless, hand-drawn notebook on warm cream paper. Every piece of text is drawn as pen strokes by a custom handwriting model (no visible fonts). Every drawing is sketched stroke by stroke when its region scrolls into view.
 
@@ -79,6 +79,8 @@ tools/
   test_site.py              end-to-end checks of the landing page (run before every deploy)
   test_writing.py           end-to-end checks of the writing pages, on a copy built with the specimen fixture (run before every deploy)
   test_play.py              whole games against the bot at seven screen sizes, played through the page (run before every deploy)
+  test_leaderboard.py       the leaderboard, forged games included, against `wrangler dev` with a throwaway database (run before every deploy)
+  leaderboard.py            look after the live leaderboard: list, hide, show, check
   play/                     the game's engine source, build script, weight packer and the checks against the original bot
   fixtures/                 specimen.md, a test page with every piece an article can use (never deployed), and its figure
   project-article-playbook.md   how a session turns a project inbox record into a published article
@@ -94,7 +96,8 @@ tools/
   make_og_image.py          re-renders the share image from the page
   bundle_single_file.py     optional single-file HTML bundle for previews
 licenses/                   third-party licence texts
-wrangler.jsonc              Cloudflare Worker config: serves ./site as static assets on suhaanmobhani.com
+worker/                     the leaderboard's server: index.js (/api/*), names.js (nickname filter), schema.sql (its D1 database)
+wrangler.jsonc              Cloudflare Worker config: serves ./site as static assets on suhaanmobhani.com, and worker/ for /api/*
 package.json                only so the Cloudflare build's `npm run build` succeeds (it is a no-op); no dependencies
 ```
 
@@ -161,13 +164,26 @@ There is no `/play` page and no redirect from it, at Suhaan's request.
 
 Visitors play the bot from the Monopoly article. Call it "my bot" or "my Monopoly-style bot": never name the playable game "Monopoly" (trademark) or "Freehold" (Suhaan's wish).
 
-- **Everything runs on the visitor's device.** `tools/play/play.cpp` holds the rules (unchanged copies from github.com/suhaanm/freehold in `tools/play/engine/`) and the network's forward pass, compiled to WebAssembly. No game is sent or recorded; an unfinished one is kept in `localStorage`.
+- **Everything runs on the visitor's device.** `tools/play/play.cpp` holds the rules (unchanged copies from github.com/suhaanm/freehold in `tools/play/engine/`) and the network's forward pass, compiled to WebAssembly. A game is sent only when its winner puts a nickname on the leaderboard; an unfinished one is kept in `localStorage`.
 - **It is the same bot.** `tools/play/check_parity.py` compares the native build with the original MLX bot, and `check_wasm.mjs` replays those games through both compiled engines. Rerun both after any change to `play.cpp` or the weights, then bump `?v=` in `play.js` (the files are cached for a year).
 - **One screen, no scrolling.** `sized()` in `play.js` finds the biggest square board that leaves room for the rest, and sets `.wide`/`.tall` and `.compact`. On big screens the prompt sits in the middle of the board under the dice, with recent events fading below it; on small ones it is a sticky note under or beside the board. Deals, deeds and the menu are windows. The layout follows richup.io, at Suhaan's request.
 - **One prompt per decision.** The engine asks for a deal and then for building as two steps; `askTurn()` shows them as one.
 - Deals need three players still in the game, so one-on-one games have none.
 - `_headers` allows WebAssembly (`'wasm-unsafe-eval'`) on `/play/monopoly-bot` only. If the site-wide CSP changes, change that copy too.
 - Rebuild: `EMXX=<em++> tools/play/build.sh`; board data: `python3 tools/play/export_board.py <freehold repo>`.
+
+### The leaderboard
+
+`worker/index.js` answers `/api/*`; everything else is still a static file. The database is Cloudflare D1, `suhaan-leaderboard` (binding `DB`).
+
+- **Dice from the server.** `POST /api/game` gives each new game a signed seed. If it does not answer, the game plays on with its own dice and offers no leaderboard place.
+- **Wins are replayed.** `POST /api/scores` replays every move with the same compiled engine, and saves only a real win on its own dice, once. It cannot afford to run the bot's network, so it does not prove the *bots* played their own moves: `python3 tools/leaderboard.py check` does that afterwards, on this Mac, and names any entry to hide.
+- **Ranking:** more bots beaten, then fewer rounds; the best win of each nickname; the top 20 show.
+- **What is stored:** nickname, score, date and the game's moves. No address, email or cookie. The note by the name box says so; keep the two in step.
+- **Moderation:** `tools/leaderboard.py hide <id>` (needs `npx wrangler login`). `names.js` is only a blunt filter.
+- A changed engine would make saved games replay differently, so bump `SAVE_VERSION` in `play.js` with it.
+- After changing `schema.sql`: `npx wrangler d1 execute suhaan-leaderboard --remote --file worker/schema.sql`.
+- `tools/serve.py` answers `/api/*` with an empty board. Use `npx wrangler dev` for the real thing (`--local --file worker/schema.sql` first).
 
 ## Project articles
 
@@ -199,6 +215,7 @@ python tools/test_site.py --quick  # skips the phone-size edge cases
 python tools/test_site.py --browser webkit   # Safari's engine (also firefox); `python -m playwright install webkit` first
 python tools/test_site.py --url http://127.0.0.1:8787/   # against `npx wrangler dev`, which applies _headers (tests the CSP)
 python tools/test_play.py          # the game: 17 checks, eight whole games, under a minute (also --browser firefox / webkit)
+python tools/test_leaderboard.py   # the leaderboard: 32 checks, well under a minute
 python tools/test_writing.py       # the writing pages: 43 checks on a copy with the specimen page, about 30 seconds (also --browser firefox / webkit)
 ```
 
@@ -208,7 +225,7 @@ As handed over, all 31 landing checks pass: coverage, stroke integrity (live and
 
 ## Deploying (Cloudflare Workers, Git-connected)
 
-The live site is the Cloudflare Worker **`suhaan-personal-website`** (static assets only, so requests are free). It is connected to GitHub **suhaanm/suhaan-personal-website** with Workers Builds:
+The live site is the Cloudflare Worker **`suhaan-personal-website`** (static files are free; `/api/*` runs the Worker, within the free plan's daily limits). It is connected to GitHub **suhaanm/suhaan-personal-website** with Workers Builds:
 
 - **Production:** a push to `main` runs `npm run build` (a no-op from `package.json`), then `npx wrangler deploy`, which reads `wrangler.jsonc` and uploads `./site`. The custom domain `suhaanmobhani.com` is attached to the Worker (and listed in `wrangler.jsonc`).
 - **Previews:** a push to any other branch runs `npx wrangler versions upload` and gets a preview URL, `<branch>-suhaan-personal-website.suhaan.workers.dev`. Check it before merging to `main`.
@@ -247,4 +264,4 @@ Browser results: all 31 checks pass in Chromium and Firefox, and in Chromium thr
 5. **Optional:** hashed asset filenames, if you want long cache lifetimes on JS and CSS.
 6. **Optional, from Suhaan:** his own handwriting. If he sends a photo of the alphabet, digits and punctuation, its letterforms can replace the cases in `handscript.js`. Keep the stroke order natural, and keep the variation and scrappiness layers.
 
-After any change: run `python tools/test_site.py`, `python tools/test_writing.py` and `python tools/test_play.py`, `python tools/make_og_image.py` if the hero changed, and `python tools/build_articles.py` if an article or the page templates changed (`.venv/bin/python` for the ones that need Playwright).
+After any change: run `python tools/test_site.py`, `python tools/test_writing.py`, `python tools/test_play.py` and `python tools/test_leaderboard.py`, `python tools/make_og_image.py` if the hero changed, and `python tools/build_articles.py` if an article or the page templates changed (`.venv/bin/python` for the ones that need Playwright).

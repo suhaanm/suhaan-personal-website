@@ -1,6 +1,7 @@
 /* Suhaan's notebook: /play. A game of the bot's board game against the bot, all in this page.
    The rules and the network run in WebAssembly (tools/play/play.cpp); this file draws the board, shows each event
-   and asks you for your moves. Nothing is sent anywhere. */
+   and asks you for your moves. The leaderboard (worker/index.js) deals the dice for a new game, and a win you put
+   your name on is sent there with its moves, to be replayed and checked. Without it, the game plays just the same. */
 (function () {
   'use strict';
   var D = document, B = window.PLAY_BOARD, S = B.spaces;
@@ -454,7 +455,7 @@
   function save(s) {
     var b = new Uint8Array(E.memory.buffer, E.save_ptr(), E.save_bytes()), t = '';
     for (var i = 0; i < b.length; i++) t += String.fromCharCode(b[i]);
-    store.set('game', { v: SAVE_VERSION, n: s.np, bytes: btoa(t), log: log.slice(0, 30), hist: hist });
+    store.set('game', { v: SAVE_VERSION, n: s.np, bytes: btoa(t), log: log.slice(0, 30), hist: hist, token: token, moves: moves });
   }
   async function chance() {
     var b = look(), p = b.cur, a, code;
@@ -483,7 +484,7 @@
     await wait(p === ME ? 500 : 900);
   }
   function apply(act, b, p) {
-    if (!E.apply(act)) throw new Error('not a legal move: ' + act);
+    if (!choose(act)) throw new Error('not a legal move: ' + act);
     var a = look(), t = sayAct(b, a, act, p);
     if (t) say(t);
     refresh();
@@ -499,11 +500,11 @@
         return; }
       if (kind === 2) {
         act = await askDeal(b); if (act >= 0) { intent = ''; $('sheet').close(); }
-        E.apply(act);
+        choose(act);
         if (act >= 0) { var o = look().offer; say('You offer ' + SEATS[o.to].name + ' ' + side(o.give, o.cash) + ' for ' + side(o.get, -o.cash) + '.'); refresh(true); await wait(700); }
         return;
       }
-      act = await askAnswer(b); E.apply(act);
+      act = await askAnswer(b); choose(act);
       say(act ? 'You take ' + SEATS[b.offer.from].name + '’s deal.' : 'You turn down ' + SEATS[b.offer.from].name + '’s deal.');
       refresh(); await wait(300);
       return;
@@ -518,7 +519,7 @@
       thinking(p);
       var n = E.deal_count(), t0 = performance.now();
       for (var r = 0; r <= n; r++) { E.deal_score(r); if (performance.now() - t0 > 12) { await wait(0); t0 = performance.now(); } }
-      act = E.deal_pick(); E.apply(act);
+      act = E.deal_pick(); choose(act);
       if (act >= 0) {
         var q = look().offer;
         say(You(p) + ' offers ' + (q.to === ME ? 'you' : SEATS[q.to].name) + ' ' + side(q.give, q.cash) + ' for ' + side(q.get, -q.cash) + '.');
@@ -526,7 +527,7 @@
       }
       return;
     }
-    act = E.bot_answer(); E.apply(act);
+    act = E.bot_answer(); choose(act);
     say(You(p) + (act ? ' takes ' : ' turns down ') + (b.offer.from === ME ? 'your' : SEATS[b.offer.from].name + '’s') + ' deal.');
     refresh(); await wait(950);
   }
@@ -559,7 +560,7 @@
       var won = s.winner === ME;
       if (!out) score = tally(won);
       say(verb(s.winner, 'win', 'wins') + (s.byCap ? ' on net worth, at the round limit.' : '. Everyone else is bankrupt.'));
-      await ask('<h2>' + (won ? 'You beat the bot!' : SEATS[s.winner].name + ' wins') + '</h2><p>' + (won ? 'I can’t usually say that. ' : '') + 'It took ' + (s.round + 1) + ' rounds. ' + score + '</p><div class="row">' + btn(1, 'play again', true) + '</div><p><a href="/article/monopoly-bot">How I trained it</a></p>');
+      await ask('<h2>' + (won ? 'You beat the bot!' : SEATS[s.winner].name + ' wins') + '</h2><p>' + (won ? '<span class="extra">I can’t usually say that. </span>' : '') + 'It took ' + (s.round + 1) + ' rounds. ' + score + '</p>' + (won && token ? claimForm() : '') + '<div class="row">' + btn(1, 'play again', !(won && token)) + '</div>');
       leave();
     } catch (e) { if (!(e instanceof Stop)) { console.error(e); $('ask').innerHTML = '<h2>Something broke</h2><p>Sorry, that’s my fault. Start again to deal a new game.</p>'; } }
   }
@@ -573,8 +574,49 @@
     $('log').innerHTML = '';
     window.scrollTo(0, 0);
   }
-  function start(bots) {
-    var r = crypto.getRandomValues(new Uint32Array(2));
+  // ---------------------------------------------------------------- the leaderboard
+  var token = null, moves = [];   // this game's signed dice, and every choice made in it
+  function choose(a) { var ok = E.apply(a); if (ok) moves.push(a); return ok; }
+  function api(path, body, ms) {
+    var stop = new AbortController(), t = setTimeout(function () { stop.abort(); }, ms || 8000);
+    return fetch('/api/' + path, { method: body ? 'POST' : 'GET', headers: body ? { 'Content-Type': 'application/json' } : {}, body: body && JSON.stringify(body), signal: stop.signal })
+      .then(function (r) { return r.json(); }).finally(function () { clearTimeout(t); });
+  }
+  function plural(n, w) { return n + ' ' + w + (n === 1 ? '' : 's'); }
+  function winners(you) {
+    return api('scores').then(function (list) {
+      if (!Array.isArray(list)) throw 0;
+      $('winners-list').innerHTML = list.map(function (w, i) {
+        return '<li' + (you && w.name.toLowerCase() === you.toLowerCase() ? ' class="you"' : '') + '><i>' + (i + 1) + '</i><b>' + esc(w.name) + '</b><span>' + plural(w.bots, 'bot') + '</span><span>' + plural(w.rounds, 'round') + '</span></li>';
+      }).join('');
+      $('winners-note').textContent = list.length ? 'More bots beaten comes first, then fewer rounds.' : 'Nobody yet. You could be the first.';
+      $('winners').hidden = false;
+    }).catch(function () { $('winners').hidden = true; });
+  }
+  function claimForm() {
+    return '<form class="claim" id="claim"><input id="name" type="text" maxlength="16" autocomplete="nickname" autocapitalize="words" spellcheck="false" placeholder="a nickname" aria-label="Your nickname for the leaderboard" aria-describedby="fine" value="' + esc(store.get('name') || '') + '"><button class="btn main" type="submit">add me</button></form>' +
+      '<p class="fine" id="fine" role="status">This sends me the game. Your nickname and score will be public.</p>';
+  }
+  $('ask').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var f = e.target, b = f.querySelector('button'), name = $('name').value.trim(), note = $('fine'), mine = run;
+    if (b.disabled) return;
+    b.disabled = true; b.textContent = 'checking…'; note.className = 'fine';
+    api('scores', { token: token, bots: look().np - 1, moves: moves, name: name }).catch(function () { return { error: 'The leaderboard isn’t answering. Try again in a minute.' }; }).then(function (r) {
+      if (r.rank) { store.set('name', r.name); winners(r.name); }
+      if (mine !== run) return;
+      if (r.rank) { f.remove(); note.textContent = 'You’re on the board, ' + r.name + ': number ' + r.rank + '.'; note.className = ''; $('ask').querySelector('[data-a]').focus(); }
+      else { b.disabled = false; b.textContent = 'add me'; note.textContent = r.error; note.className = 'fine bad'; $('name').focus(); }
+    });
+  });
+
+  var dealing = false;
+  async function start(bots) {
+    if (dealing) return;
+    dealing = true;
+    var r = crypto.getRandomValues(new Uint32Array(2)), g = await api('game', {}, 2500).catch(function () { return null; });
+    dealing = false; moves = []; token = g && g.token && g.seed ? g.token : null;   // no server: your own dice, and no leaderboard
+    if (token) r = g.seed;
     E.new_game(bots + 1, r[0], r[1], 200);
     log = []; hist = []; open();
     var s = refresh(); say(verb(s.cur, 'go', 'goes') + ' first. Everyone has 1,500.');
@@ -583,7 +625,7 @@
   function resume(g) {
     var raw = atob(g.bytes), b = new Uint8Array(E.memory.buffer, E.save_ptr(), E.save_bytes());
     for (var i = 0; i < b.length; i++) b[i] = raw.charCodeAt(i);
-    E.save_loaded();
+    E.save_loaded(); token = g.token || null; moves = (g.moves || []).slice();
     log = []; hist = g.hist || []; open();
     (g.log || []).slice().reverse().forEach(say);
     refresh(true); play();
@@ -628,6 +670,7 @@
   });
   if (innerWidth <= 1000) D.querySelector('.rules').open = false;
 
+  winners();
   wake().then(function () { var b = $('start'); b.disabled = false; b.textContent = 'deal me in'; $('resume').hidden = !saved(); }, function (e) {
     console.error(e); $('start').textContent = 'the bot won’t wake up'; $('setup-note').textContent = 'Your browser may be too old for this. A newer one should work.';
   });

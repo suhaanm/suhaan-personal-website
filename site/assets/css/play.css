@@ -24,6 +24,23 @@
 .rules ul { margin: 12px 0 0; padding: 0; list-style: none; }
 .rules li { margin-top: 9px; font-size: 17.5px; line-height: 1.42; }
 
+/* the leaderboard: an index card, ruled red then blue */
+.winners { max-width: 620px; margin: clamp(40px, 7vh, 76px) auto 0; padding: 18px 26px 22px; background: var(--card); box-shadow: var(--shadow); }
+.winners h2 { padding-bottom: 9px; border-bottom: 2px solid rgba(211, 48, 43, .5); font: 700 27px/1.2 var(--hand); color: var(--ink); }
+.winners ol { margin: 0; padding: 0; list-style: none; }
+.winners li { display: grid; grid-template-columns: 1.7em minmax(0, 1fr) 4.2em 5.6em; gap: 10px; align-items: baseline; padding: 8px 2px 7px; border-bottom: 1.5px solid var(--rule-blue); font-size: 18px; line-height: 1.3; }
+.winners li i { color: var(--red); }
+.winners li b { overflow-wrap: anywhere; }
+.winners li span { font-style: italic; color: var(--pencil); text-align: right; white-space: nowrap; }
+.winners li.you { background: rgba(255, 240, 161, .7); }
+.winners > p { margin-top: 10px; font: italic 400 17px/1.4 var(--hand); color: var(--pencil); }
+.claim { display: flex; justify-content: center; gap: 10px; max-width: 380px; margin: 12px auto 0; }
+.claim input { flex: 1; min-width: 0; height: 46px; padding: 0 12px 2px; border: 0; border-bottom: 2.5px solid var(--ink); border-radius: 0; background: rgba(255, 253, 248, .75); font: 400 19px var(--hand); color: var(--ink); }
+.claim input::placeholder { color: var(--pencil); opacity: 1; }
+.claim input:focus-visible { outline: 2.5px dashed var(--blue); outline-offset: 3px; }
+.ask .fine { font: italic 400 16px/1.35 var(--hand); color: var(--pencil); }
+.ask .fine.bad { color: var(--red); }
+
 /* ---------- buttons, drawn round with a pen ---------- */
 .btn { min-height: 46px; padding: 6px 18px 8px; border: 1px solid transparent; border-image: url("../ink/frame.svg") 24 / 18px / 3px stretch; background: linear-gradient(var(--b, rgba(255, 253, 248, .72)), var(--b, rgba(255, 253, 248, .72))) 50% 50% / calc(100% - 12px) calc(100% - 12px) no-repeat border-box; font: 400 18px/1.25 var(--hand); color: var(--ink); text-align: center; cursor: pointer; touch-action: manipulation; }
 .btn:hover:not(:disabled) { --b: var(--card); transform: rotate(-.6deg); }
@@ -36,7 +53,7 @@
 /* ---------- the table: one screen, no scrolling. play.js sizes the board (--b) and picks the layout:
    .wide (side panel) or .tall (panel underneath), and .compact when the board is too small to hold the prompt ---------- */
 .playing { height: 100dvh; overflow: hidden; }
-.playing > .bar, .playing > .foot { display: none; }
+.playing > .bar, .playing > .foot, .playing .winners { display: none; }
 .playing .table-top { max-width: none; padding: 0; }
 .game { --b: 600px; --gap: 14px; display: grid; height: 100dvh; padding: 0 max(var(--gap), env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) max(var(--gap), env(safe-area-inset-left)); justify-content: center; align-content: start; }
 .game.wide { grid-template: 50px var(--b) / var(--b) minmax(0, var(--s)); column-gap: 26px; }
@@ -196,6 +213,7 @@ button.deed-row:hover { background: rgba(255, 240, 161, .5); }
   .table-top { padding: calc(74px + env(safe-area-inset-top, 0px)) 20px 48px; }
   .deal-in legend { float: none; margin: 0; } .deal-in fieldset { gap: 8px; }
   .rules { padding: 18px 20px 20px; }
+  .winners { padding: 15px 16px 18px; } .winners li { grid-template-columns: 1.4em minmax(0, 1fr) 3.6em 5.1em; gap: 7px; font-size: 16.5px; }
 }
 @media (max-width: 350px) { .compact .player { grid-template-columns: 20px minmax(0, 1fr); gap: 0 5px; padding-inline: 3px; } .compact .dot { width: 20px; height: 20px; font-size: 12px; line-height: 19px; } .compact .player .who, .compact .player .cash { font-size: 14px; } }
 @media (max-width: 350px), (max-height: 420px) { .compact .ask { margin-top: 6px; padding: 10px 12px 12px; } .compact .ask h2 { font-size: 18px; } .compact .bid { margin-top: 4px; } .compact .ask .row { margin-top: 6px; } .compact .ask .row .btn { min-height: 44px; } .compact .game-bar { gap: 10px; } }

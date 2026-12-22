@@ -22,7 +22,7 @@
 <link rel="preload" href="/assets/fonts/suhaan-hand-bold.woff2?v=2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/suhaan-hand-italic.woff2?v=2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/writing.css?c=2">
-<link rel="stylesheet" href="/assets/css/play.css?c=1">
+<link rel="stylesheet" href="/assets/css/play.css?c=2">
 </head>
 <body class="play-page">
 <a class="skip" href="#main">Skip to content</a>
@@ -59,6 +59,11 @@
       </ul>
     </details>
   </header>
+  <section class="winners" id="winners" aria-labelledby="winners-h" hidden>
+    <h2 id="winners-h">people who beat it</h2>
+    <ol id="winners-list"></ol>
+    <p id="winners-note"></p>
+  </section>
   <noscript><p class="noscript">The game needs JavaScript. You can still <a href="/article/monopoly-bot">read how the bot works</a>.</p></noscript>
   <section class="game" id="game" aria-label="The game" hidden>
     <header class="game-bar">
@@ -90,6 +95,6 @@
 </footer>
 <script src="/assets/js/vendor/rough.js" defer></script>
 <script src="/assets/js/play-board.js?c=1" defer></script>
-<script src="/assets/js/play.js?c=1" defer></script>
+<script src="/assets/js/play.js?c=2" defer></script>
 </body>
 </html>

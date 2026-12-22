@@ -86,7 +86,22 @@ class Handler(http.server.SimpleHTTPRequestHandler):
         self.send_header('Cache-Control', 'no-store')
         super().end_headers()
 
+    def do_POST(self):
+        self.api()
+
+    def api(self):   # the leaderboard lives in worker/index.js (try it with `npx wrangler dev`); here it is just empty
+        body = b'[]' if self.path == '/api/scores' else b'{}'
+        self.asked = self.path
+        self.rfile.read(int(self.headers.get('Content-Length') or 0))
+        self.send_response(200)
+        self.send_header('Content-Type', 'application/json')
+        self.send_header('Content-Length', str(len(body)))
+        self.end_headers()
+        self.wfile.write(body)
+
     def do_GET(self):
+        if self.path.startswith('/api/'):
+            return self.api()
         if self.route() is True:
             super().do_GET()
 
