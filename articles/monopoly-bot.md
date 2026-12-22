@@ -22,6 +22,14 @@ Here are four copies of the network playing each other. Sky has just landed on K
 
 ![The board in round 26. The log reads “Sky rolls 2+1: Kiln Street, pays Rose 1,015 rent”. A panel gives each player's cash, deeds and chance of winning: Rose 79%, Sky 21%, Sun 1%, and Mint bankrupt at 0%.](/assets/writing/monopoly-bot/board.webp "Round 26 of a game between four copies of the network. The graph is the network's own forecast of who will win."){.shot .wide}
 
+:::try
+**Think you can beat it?**
+
+Take on one, two or three copies of the bot, right here in your browser. If you win, you can put your name on the leaderboard.
+
+[play my bot](/play/monopoly-bot)
+:::
+
 In this post I go over how the engine and the network work, how the bot prices a deal, how it was trained, and how much of its record is luck.
 
 ## An overview of how it works

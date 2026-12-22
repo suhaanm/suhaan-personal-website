@@ -24,7 +24,7 @@
 <link rel="preload" href="/assets/fonts/suhaan-hand-regular.woff2?v=2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/suhaan-hand-bold.woff2?v=2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/suhaan-hand-italic.woff2?v=2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/writing.css?c=2">
+<link rel="stylesheet" href="/assets/css/writing.css?c=3">
 <script>document.documentElement.classList.add('js');</script>
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "BlogPosting", "headline": "I always lose at Monopoly, so I trained a bot", "description": "In my own Monopoly-style game, my other bots now have one real hope of beating it: lucky dice.", "datePublished": "2026-12-22", "dateModified": "2026-12-22", "author": {"@type": "Person", "name": "Suhaan Mobhani", "url": "https://suhaanmobhani.com/"}, "image": "https://suhaanmobhani.com/assets/writing/og-monopoly-bot.jpg", "url": "https://suhaanmobhani.com/article/monopoly-bot", "mainEntityOfPage": "https://suhaanmobhani.com/article/monopoly-bot", "inLanguage": "en-GB", "about": {"@type": "SoftwareSourceCode", "name": "My Monopoly bot", "creator": {"@type": "Person", "name": "Suhaan Mobhani"}, "codeRepository": "https://github.com/suhaanm/freehold", "url": "https://suhaanmobhani.com/play/monopoly-bot"}}
@@ -57,6 +57,9 @@
 <p>The result is a neural network with 389,000 parameters, and a fast C++ engine that runs the game. The same network plays every seat at tables of two, three or four, and it makes its own offers to the other players.</p>
 <p>Here are four copies of the network playing each other. Sky has just landed on Kiln Street, where Rose has three houses, and the 1,015 rent takes Rose’s forecast chance of winning from 41% to 79%.</p>
 <figure class="fig shot wide"><span class="tape" aria-hidden="true"></span><img src="/assets/writing/monopoly-bot/board.webp" alt="The board in round 26. The log reads “Sky rolls 2+1: Kiln Street, pays Rose 1,015 rent”. A panel gives each player&#x27;s cash, deeds and chance of winning: Rose 79%, Sky 21%, Sun 1%, and Mint bankrupt at 0%." width="1600" height="900" loading="lazy" decoding="async"><figcaption>Round 26 of a game between four copies of the network. The graph is the network’s own forecast of who will win.</figcaption></figure>
+<aside class="try"><p><strong>Think you can beat it?</strong></p>
+<p>Take on one, two or three copies of the bot, right here in your browser. If you win, you can put your name on the leaderboard.</p>
+<p><a href="/play/monopoly-bot">play my bot</a></p></aside>
 <p>In this post I go over how the engine and the network work, how the bot prices a deal, how it was trained, and how much of its record is luck.</p>
 <h2 id="an-overview-of-how-it-works">An overview of how it works</h2>
 <p>The engine runs hundreds of games at once and stops each one when a player has a choice to make. The network reads the board from that player’s seat and returns two things, a score for every legal move and a forecast of each player’s chance of winning. Routine moves come straight from the scores. For deals, the engine lists candidates, the network forecasts the game after each one, and the bot offers the best. When games finish, the network learns from who won.</p>

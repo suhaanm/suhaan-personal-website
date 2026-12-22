@@ -53,4 +53,12 @@ const answer = 42;
 3. Suhaan reads it and says publish.
 :::
 
+:::try
+**Want to try it?**
+
+A card that sends the reader to the thing itself.
+
+[try it](/play/monopoly-bot)
+:::
+
 That is everything.

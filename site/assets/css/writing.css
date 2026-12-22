@@ -233,6 +233,28 @@ b, strong { font-weight: 700; }
   .sn-ref:hover + .sn .sn-n, .sn:hover .sn-n { background-image: url("../ink/loop.svg"), url("../ink/mark.svg"); background-size: 100% 100%, 100% 70%; background-position: center, center 60%; }
 }
 
+/* a card that invites the reader to try the thing: a drawn frame, the trophy, and a yellow button like the game's own */
+.prose .try {
+  position: relative; clear: both; margin: 2.4em 0 2.6em; padding: 20px 22px 24px 118px;
+  border: 1px solid transparent; border-image: url("../ink/frame.svg") 24 / 24px / 10px stretch;
+}
+.prose .try::before { content: ""; position: absolute; left: 18px; top: 50%; width: 82px; height: 82px; background: url("../ink/doodle-trophy.svg") 50% / contain no-repeat; transform: translateY(-50%) rotate(-5deg); }
+.prose .try p { margin: 0; }
+.prose .try p:first-child { font-size: 1.36em; line-height: 1.2; }
+.prose .try p + p { margin-top: .35em; }
+.prose .try p:last-child { margin-top: 16px; }
+.prose .try p:last-child a {
+  display: inline-block; padding: 9px 24px 11px; border: 1px solid transparent; border-image: url("../ink/frame.svg") 24 / 18px / 3px stretch;
+  background: linear-gradient(#ffe36e, #ffe36e) 50% 50% / calc(100% - 12px) calc(100% - 12px) no-repeat border-box; font-weight: 700; line-height: 1.25; color: var(--ink);
+}
+.prose .try p:last-child a:hover { transform: rotate(-1deg) scale(1.03); }
+@media (max-width: 560px) {
+  .prose .try { padding: 16px 16px 20px; }
+  .prose .try::before { left: auto; right: 8px; top: 8px; width: 56px; height: 56px; transform: rotate(5deg); }
+  .prose .try p:first-child { padding-right: 60px; }
+  .prose .try p:last-child a { display: block; text-align: center; }
+}
+
 /* a sticky note: a line worth pulling out */
 .prose .sticky {
   position: relative; max-width: 25em; margin: 2em auto 2.2em; padding: 1.1em 1.3em 1.25em; color: var(--ink);

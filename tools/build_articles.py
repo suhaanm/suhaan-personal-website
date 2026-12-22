@@ -42,6 +42,7 @@ Then Markdown, plus a few notebook extras:
   :::pair ... :::             two figures or screenshots side by side (one above the other on a phone)
   :::numbers ... :::          a list whose **bold** part is a number worth showing big (facts only, with a source)
   :::steps ... :::            an ordered list drawn as numbered steps
+  :::try ... :::              a card inviting the reader to try the thing: a **bold** line, a sentence, and a link on its own line (the button)
   ```js title="board.js"      code on squared paper, with an optional label
 
 Usage:
@@ -63,7 +64,7 @@ BASE = 'https://suhaanmobhani.com'
 AUTHOR = 'Suhaan Mobhani'
 CHARS = set((ROOT / 'tools' / 'suhaan-hand-chars.txt').read_text().rstrip('\n')) | set('\n\t')
 FONT_VERSION = '2'          # bump with the ?v= in writing.css whenever tools/make_font.py rebuilds the fonts
-CSS_VERSION = '2'           # bump when writing.css changes in a way the pages depend on, so no page meets an old stylesheet
+CSS_VERSION = '3'           # bump when writing.css changes in a way the pages depend on, so no page meets an old stylesheet
 MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
 
 
@@ -352,7 +353,7 @@ class Renderer:
                     j += 1
                 inner = self.blocks('\n'.join(lines[i + 1:j]))
                 name = m.group(1)
-                out.append('<aside class="sticky">%s</aside>' % inner if name == 'sticky' else '<div class="%s">%s</div>' % (name, inner))
+                out.append('<aside class="%s">%s</aside>' % (name, inner) if name in ('sticky', 'try') else '<div class="%s">%s</div>' % (name, inner))
                 i = j + 1; continue
             m = re.match(r'^(#{2,4})\s+(.*?)\s*#*$', ln)
             if m:

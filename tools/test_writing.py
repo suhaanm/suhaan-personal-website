@@ -181,6 +181,12 @@ def main():
               await Promise.all(s.map(i => i.decode().catch(() => null))); return s.map(i => [i.naturalWidth, i.width, !!i.getAttribute('width')]); }""")
             check('screenshots load, and know their size before they do', shots and all(n and w and has for n, w, has in shots), shots)
             check('the project card links to the code and the live site', pg.locator('.slip a[href^="https://github.com/"]').count() == 1 and pg.locator('.slip a[href^="https://suhaanmobhani.com"]').count() == 1)
+            card = pg.locator('.prose .try a')
+            card.scroll_into_view_if_needed()
+            check('the card has a button that opens the game', card.count() == 1 and card.bounding_box()['height'] >= 40)
+            card.click(); pg.wait_for_load_state('networkidle')
+            check('and pressing it gets there', pg.url.endswith('/play/monopoly-bot'), pg.url)
+            pg.go_back(wait_until='networkidle'); pg.evaluate('document.fonts.ready')
             toc = pg.evaluate("[...document.querySelectorAll('.toc a')].map(a => a.getAttribute('href'))")
             check('the specimen has contents (3+ sections)', len(toc) >= 3, toc)
             if toc:
