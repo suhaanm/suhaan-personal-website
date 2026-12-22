@@ -458,6 +458,7 @@
   }
   async function chance() {
     var b = look(), p = b.cur, a, code;
+    if (b.phase === PHASE.ROLL) players(b);   // move the highlight to whoever is up
     if (b.phase === PHASE.CARD) {
       code = E.chance(); a = look();
       var c = B.cards[b.deck][code], moved = c.kind <= 4 ? landing(b, a, p) : '';
