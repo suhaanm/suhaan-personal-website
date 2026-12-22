@@ -1,0 +1,288 @@
+{
+ "seed": 8,
+ "items": [
+  {
+   "box": [
+    20,
+    8,
+    26,
+    26
+   ],
+   "fill": "blue",
+   "color": "blue"
+  },
+  {
+   "text": "3 players, two sharks",
+   "at": [
+    58,
+    31
+   ],
+   "size": 26
+  },
+  {
+   "box": [
+    400,
+    8,
+    26,
+    26
+   ],
+   "fill": "green",
+   "color": "green"
+  },
+  {
+   "text": "4 players, three sharks",
+   "at": [
+    438,
+    31
+   ],
+   "size": 26
+  },
+  {
+   "text": "self-play",
+   "at": [
+    270,
+    106
+   ],
+   "size": 27,
+   "align": "right"
+  },
+  {
+   "box": [
+    290,
+    66,
+    386.0,
+    26
+   ],
+   "fill": "blue",
+   "color": "blue"
+  },
+  {
+   "text": "69%",
+   "at": [
+    688.0234941264684,
+    89
+   ],
+   "size": 26,
+   "color": "blue"
+  },
+  {
+   "box": [
+    290,
+    97,
+    258.1,
+    26
+   ],
+   "fill": "green",
+   "color": "green"
+  },
+  {
+   "text": "46%",
+   "at": [
+    560.0954761309672,
+    120
+   ],
+   "size": 26,
+   "color": "green"
+  },
+  {
+   "text": "search stage",
+   "at": [
+    270,
+    186
+   ],
+   "size": 27,
+   "align": "right"
+  },
+  {
+   "box": [
+    290,
+    146,
+    388.8,
+    26
+   ],
+   "fill": "blue",
+   "color": "blue"
+  },
+  {
+   "text": "69%",
+   "at": [
+    690.8227943014247,
+    169
+   ],
+   "size": 26,
+   "color": "blue"
+  },
+  {
+   "box": [
+    290,
+    177,
+    260.2,
+    26
+   ],
+   "fill": "green",
+   "color": "green"
+  },
+  {
+   "text": "46%",
+   "at": [
+    562.1949512621845,
+    200
+   ],
+   "size": 26,
+   "color": "green"
+  },
+  {
+   "text": "bolder offers",
+   "at": [
+    270,
+    266
+   ],
+   "size": 27,
+   "align": "right"
+  },
+  {
+   "box": [
+    290,
+    226,
+    407.3,
+    26
+   ],
+   "fill": "blue",
+   "color": "blue"
+  },
+  {
+   "text": "73%",
+   "at": [
+    709.26,
+    249
+   ],
+   "size": 26,
+   "color": "blue"
+  },
+  {
+   "box": [
+    290,
+    257,
+    289.8,
+    26
+   ],
+   "fill": "green",
+   "color": "green"
+  },
+  {
+   "text": "52%",
+   "at": [
+    591.8,
+    280
+   ],
+   "size": 26,
+   "color": "green"
+  },
+  {
+   "text": "what bots sign",
+   "at": [
+    270,
+    346
+   ],
+   "size": 27,
+   "align": "right"
+  },
+  {
+   "box": [
+    290,
+    306,
+    436.3,
+    26
+   ],
+   "fill": "blue",
+   "color": "blue"
+  },
+  {
+   "text": "78%",
+   "at": [
+    738.2709322669333,
+    329
+   ],
+   "size": 26,
+   "color": "blue"
+  },
+  {
+   "box": [
+    290,
+    337,
+    324.4,
+    26
+   ],
+   "fill": "green",
+   "color": "green"
+  },
+  {
+   "text": "58%",
+   "at": [
+    626.4388902774306,
+    360
+   ],
+   "size": 26,
+   "color": "green"
+  },
+  {
+   "text": "games against bots",
+   "at": [
+    270,
+    426
+   ],
+   "size": 27,
+   "align": "right"
+  },
+  {
+   "box": [
+    290,
+    386,
+    444.5,
+    26
+   ],
+   "fill": "blue",
+   "color": "blue"
+  },
+  {
+   "text": "79%",
+   "at": [
+    746.5288677830542,
+    409
+   ],
+   "size": 26,
+   "color": "blue"
+  },
+  {
+   "box": [
+    290,
+    417,
+    323.6,
+    26
+   ],
+   "fill": "green",
+   "color": "green"
+  },
+  {
+   "text": "58%",
+   "at": [
+    625.5555555555554,
+    440
+   ],
+   "size": 26,
+   "color": "green"
+  },
+  {
+   "line": [
+    [
+     290,
+     58
+    ],
+    [
+     290,
+     450
+    ]
+   ]
+  }
+ ]
+}

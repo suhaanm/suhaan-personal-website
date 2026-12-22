@@ -1,0 +1,285 @@
+{
+ "seed": 6,
+ "items": [
+  {
+   "box": [
+    20,
+    8,
+    26,
+    26
+   ],
+   "fill": "#d9d9d6",
+   "color": "pencil"
+  },
+  {
+   "text": "before the swap",
+   "at": [
+    58,
+    31
+   ],
+   "size": 27
+  },
+  {
+   "box": [
+    300,
+    8,
+    26,
+    26
+   ],
+   "fill": "blue",
+   "color": "blue"
+  },
+  {
+   "text": "after it",
+   "at": [
+    338,
+    31
+   ],
+   "size": 27
+  },
+  {
+   "text": "chance of winning",
+   "at": [
+    560,
+    31
+   ],
+   "size": 26,
+   "pen": "gel",
+   "color": "pencil"
+  },
+  {
+   "text": "Mint",
+   "at": [
+    148,
+    108
+   ],
+   "size": 30,
+   "align": "right"
+  },
+  {
+   "box": [
+    170,
+    66,
+    464.1,
+    26
+   ],
+   "fill": "#d9d9d6",
+   "color": "pencil"
+  },
+  {
+   "text": "36%",
+   "at": [
+    646.1,
+    89
+   ],
+   "size": 26,
+   "color": "pencil"
+  },
+  {
+   "box": [
+    170,
+    98,
+    562.9,
+    26
+   ],
+   "fill": "blue",
+   "color": "blue"
+  },
+  {
+   "text": "43%",
+   "at": [
+    744.9,
+    121
+   ],
+   "size": 26,
+   "color": "blue"
+  },
+  {
+   "text": "Sky",
+   "at": [
+    148,
+    194
+   ],
+   "size": 30,
+   "align": "right"
+  },
+  {
+   "box": [
+    170,
+    152,
+    221.0,
+    26
+   ],
+   "fill": "#d9d9d6",
+   "color": "pencil"
+  },
+  {
+   "text": "17%",
+   "at": [
+    403.0,
+    175
+   ],
+   "size": 26,
+   "color": "pencil"
+  },
+  {
+   "box": [
+    170,
+    184,
+    332.8,
+    26
+   ],
+   "fill": "blue",
+   "color": "blue"
+  },
+  {
+   "text": "26%",
+   "at": [
+    514.8,
+    207
+   ],
+   "size": 26,
+   "color": "blue"
+  },
+  {
+   "text": "Rose",
+   "at": [
+    148,
+    306
+   ],
+   "size": 30,
+   "align": "right"
+  },
+  {
+   "box": [
+    170,
+    264,
+    163.8,
+    26
+   ],
+   "fill": "#d9d9d6",
+   "color": "pencil"
+  },
+  {
+   "text": "13%",
+   "at": [
+    345.79999999999995,
+    287
+   ],
+   "size": 26,
+   "color": "pencil"
+  },
+  {
+   "box": [
+    170,
+    296,
+    94.9,
+    26
+   ],
+   "fill": "red",
+   "color": "red"
+  },
+  {
+   "text": "7%",
+   "at": [
+    276.9,
+    319
+   ],
+   "size": 26,
+   "color": "red"
+  },
+  {
+   "text": "Sun",
+   "at": [
+    148,
+    392
+   ],
+   "size": 30,
+   "align": "right"
+  },
+  {
+   "box": [
+    170,
+    350,
+    451.1,
+    26
+   ],
+   "fill": "#d9d9d6",
+   "color": "pencil"
+  },
+  {
+   "text": "35%",
+   "at": [
+    633.1,
+    373
+   ],
+   "size": 26,
+   "color": "pencil"
+  },
+  {
+   "box": [
+    170,
+    382,
+    308.1,
+    26
+   ],
+   "fill": "red",
+   "color": "red"
+  },
+  {
+   "text": "24%",
+   "at": [
+    490.09999999999997,
+    405
+   ],
+   "size": 26,
+   "color": "red"
+  },
+  {
+   "line": [
+    [
+     170,
+     58
+    ],
+    [
+     170,
+     226
+    ]
+   ]
+  },
+  {
+   "line": [
+    [
+     170,
+     256
+    ],
+    [
+     170,
+     424
+    ]
+   ]
+  },
+  {
+   "text": "made the deal",
+   "at": [
+    800,
+    196
+   ],
+   "size": 27,
+   "pen": "gel",
+   "color": "blue",
+   "align": "right"
+  },
+  {
+   "text": "not part of it",
+   "at": [
+    800,
+    306
+   ],
+   "size": 27,
+   "pen": "gel",
+   "color": "red",
+   "align": "right"
+  }
+ ]
+}

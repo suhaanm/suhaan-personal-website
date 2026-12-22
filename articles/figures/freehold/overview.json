@@ -1,0 +1,153 @@
+{
+ "seed": 4,
+ "items": [
+  {
+   "box": [
+    20,
+    60,
+    220,
+    130
+   ],
+   "label": "the C++ engine\nruns hundreds\nof games",
+   "size": 27
+  },
+  {
+   "arrow": [
+    [
+     250,
+     104
+    ],
+    [
+     345,
+     104
+    ]
+   ],
+   "bend": 0,
+   "label": "position",
+   "size": 25
+  },
+  {
+   "circle": [
+    455,
+    125,
+    206,
+    140
+   ],
+   "label": "the network",
+   "size": 28,
+   "fill": "blue"
+  },
+  {
+   "arrow": [
+    [
+     565,
+     96
+    ],
+    [
+     648,
+     70
+    ]
+   ],
+   "bend": 0
+  },
+  {
+   "arrow": [
+    [
+     565,
+     152
+    ],
+    [
+     648,
+     184
+    ]
+   ],
+   "bend": 0
+  },
+  {
+   "box": [
+    656,
+    28,
+    190,
+    76
+   ],
+   "label": "a move",
+   "size": 28
+  },
+  {
+   "box": [
+    656,
+    150,
+    190,
+    96
+   ],
+   "label": "a forecast of\nwho will win",
+   "size": 27,
+   "fill": "yellow"
+  },
+  {
+   "arrow": [
+    [
+     750,
+     254
+    ],
+    [
+     750,
+     314
+    ]
+   ],
+   "bend": 0
+  },
+  {
+   "box": [
+    620,
+    322,
+    226,
+    96
+   ],
+   "label": "prices up to\n48 deals",
+   "size": 27
+  },
+  {
+   "arrow": [
+    [
+     610,
+     372
+    ],
+    [
+     130,
+     200
+    ]
+   ],
+   "bend": 0.16,
+   "color": "blue",
+   "label": "the move and\nthe deal are played",
+   "size": 26,
+   "labelAt": [
+    120,
+    330
+   ],
+   "align": "left"
+  },
+  {
+   "arrow": [
+    [
+     160,
+     52
+    ],
+    [
+     440,
+     46
+    ]
+   ],
+   "bend": -0.14,
+   "color": "red",
+   "label": "who won, to learn from",
+   "size": 26,
+   "labelAt": [
+    300,
+    6
+   ],
+   "align": "centre"
+  }
+ ]
+}

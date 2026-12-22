@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en-GB" data-theme="cream">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Freehold: a bot that learned my board game · Suhaan Mobhani</title>
+<meta name="description" content="I always lose at Monopoly, so I made my own game and trained a bot that usually beats scripted players.">
+<link rel="canonical" href="https://suhaanmobhani.com/article/freehold">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Suhaan Mobhani">
+<meta property="og:url" content="https://suhaanmobhani.com/article/freehold">
+<meta property="og:title" content="Freehold: a bot that learned my board game · Suhaan Mobhani">
+<meta property="og:description" content="I always lose at Monopoly, so I made my own game and trained a bot that usually beats scripted players.">
+<meta property="og:image" content="https://suhaanmobhani.com/assets/writing/og-freehold.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Freehold: a bot that learned my board game, handwritten on cream paper">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://suhaanmobhani.com/assets/writing/og-freehold.jpg">
+<meta name="theme-color" content="#f6eedc">
+<link rel="icon" href="/assets/brand/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png">
+<link rel="alternate" type="application/rss+xml" title="Suhaan Mobhani: writing" href="/article/feed.xml">
+<link rel="preload" href="/assets/fonts/suhaan-hand-regular.woff2?v=2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/suhaan-hand-bold.woff2?v=2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/suhaan-hand-italic.woff2?v=2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/writing.css?c=2">
+<script>document.documentElement.classList.add('js');</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Freehold: a bot that learned my board game", "description": "I always lose at Monopoly, so I made my own game and trained a bot that usually beats scripted players.", "datePublished": "2026-12-22", "dateModified": "2026-12-22", "author": {"@type": "Person", "name": "Suhaan Mobhani", "url": "https://suhaanmobhani.com/"}, "image": "https://suhaanmobhani.com/assets/writing/og-freehold.jpg", "url": "https://suhaanmobhani.com/article/freehold", "mainEntityOfPage": "https://suhaanmobhani.com/article/freehold", "inLanguage": "en-GB", "about": {"@type": "SoftwareSourceCode", "name": "Freehold", "creator": {"@type": "Person", "name": "Suhaan Mobhani"}, "codeRepository": "https://github.com/suhaanm/freehold"}}
+</script>
+<meta property="article:published_time" content="2026-12-22">
+<meta property="article:author" content="https://suhaanmobhani.com/">
+</head>
+<body class="post-page has-toc">
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <a class="brand" href="/" aria-label="Suhaan Mobhani, home"><img class="brand-mark" src="/assets/ink/logo.svg" alt="" width="21" height="30"><span>suhaan’s notebook</span></a>
+  <nav class="nav" aria-label="Site"><a href="/">home</a><a href="/article" class="on">writing</a><a class="cv-tag" href="/cv.pdf" target="_blank" rel="noopener">my CV ↗</a></nav>
+</header>
+<div class="progress" aria-hidden="true"><span></span></div>
+<main id="main" class="sheet">
+<article class="post">
+  <header class="post-head">
+    <a class="back" href="/article"><span aria-hidden="true">←</span> all writing</a>
+    <img class="head-doodle" src="/assets/writing/freehold/doodle.svg" alt="" width="100" height="100">
+    <p class="meta"><time datetime="2026-12-22">22 December 2026</time><span class="mins">10 min read</span><span class="tags" aria-label="Tags"><span class="tag">projects</span><span class="tag">AI</span></span></p>
+    <h1 class="post-title"><span class="t-name">Freehold<span class="vh">:</span></span> <span class="t-rest">a bot that learned my board game</span></h1>
+    <p class="dek">I always lose at Monopoly, so I made my own game and trained a bot that usually beats scripted players.</p>
+    <span class="rule" aria-hidden="true"></span>
+  </header>
+  <nav class="toc" aria-label="Contents"><p class="toc-h">contents</p><ol><li><a href="#an-overview-of-how-freehold-works">An overview of how Freehold works</a></li><li><a href="#turning-the-game-into-an-engine">Turning the game into an engine</a></li><li><a href="#reading-the-board-with-a-small-network">Reading the board with a small network</a></li><li><a href="#pricing-a-deal">Pricing a deal</a></li><li><a href="#training-on-a-laptop">Training on a laptop</a></li><li><a href="#how-often-it-wins">How often it wins</a></li><li><a href="#what-it-learned-to-do">What it learned to do</a></li><li><a href="#limits">Limits</a></li><li><a href="#links">Links</a></li></ol></nav>
+  <div class="prose">
+<aside class="slip" aria-label="About the project"><p class="slip-h">Freehold</p><p class="slip-built"><span>built</span> December 2026</p><p class="slip-k">made with</p><ul class="slip-stack" aria-label="Made with"><li>C++17</li><li>Python</li><li>MLX</li><li>NumPy</li><li>PPO</li><li>Gumbel tree search</li></ul><p class="slip-go"><a href="https://github.com/suhaanm/freehold" target="_blank" rel="noopener">code on GitHub<span aria-hidden="true"> ↗</span></a></p></aside><p class="lede">I always lose at Monopoly, so I built a bot that wins. The bot doesn’t play Monopoly itself. It plays Freehold, a game I made in the same genre, with its own board, street names, prices, rents and cards.</p>
+<p>I wanted to see how far a small model could get by playing against itself on a laptop. These games are a hard test for that, because the dice decide a lot and the most interesting moves are the deals players make with each other. So I needed a measurement at the end that could tell good play from good dice.</p>
+<p>Freehold is the result. It’s the game, written as a fast C++ engine, and a neural network with 389,000 parameters that learned to play it from scratch in about seven hours of training on my M2 Max. The same network plays every seat at tables of two, three or four. Against two copies of the strongest scripted bot I wrote, it wins 79.9% of three-player games, where an even share would be 33%.</p>
+<p>Here are four copies of the network playing each other. Sky has just landed on Kiln Street, where Rose has three houses, and the 1,015 rent takes Rose’s forecast chance of winning from 41% to 79%.</p>
+<figure class="fig shot wide"><span class="tape" aria-hidden="true"></span><img src="/assets/writing/freehold/board.webp" alt="The Freehold board in round 26. The log reads “Sky rolls 2+1: Kiln Street, pays Rose 1,015 rent”. A panel gives each player&#x27;s cash, deeds and chance of winning: Rose 79%, Sky 21%, Sun 1%, and Mint bankrupt at 0%." width="1600" height="900" loading="lazy" decoding="async"><figcaption>Round 26 of a game between four copies of the network. The graph is the network’s own forecast of who will win.</figcaption></figure>
+<p>In this post I go over how the engine and the network work, how the bot prices a deal, how it was trained, and how much of its record is luck.</p>
+<h2 id="an-overview-of-how-freehold-works">An overview of how Freehold works</h2>
+<p>The engine runs hundreds of games at once and stops each one when a player has a choice to make. The network reads the board from that player’s seat and returns two things, a score for every legal move and a forecast of each player’s chance of winning. Routine moves come straight from the scores. For deals, the engine lists candidates, the network forecasts the game after each one, and the bot offers the best. When games finish, the network learns from who won.</p>
+<figure class="fig"><img src="/assets/writing/freehold/overview.svg" alt="The engine runs hundreds of games and passes each position to the network. The network returns a move and a forecast of who will win. The forecast is used to price deals, and the move and the deal go back to the engine. Who won is used to train the network." width="857" height="463" loading="lazy" decoding="async"></figure>
+<p>Each of these steps gets its own section below.</p>
+<h2 id="turning-the-game-into-an-engine">Turning the game into an engine</h2>
+<p>Freehold is played on a board of 40 spaces, with 22 streets in eight districts, four transport lines and two utilities. Players buy the deeds they land on, and a deed that isn’t bought goes to an auction where everyone bids once in secret and the winner pays the second-highest bid. Owning a whole district lets you build houses and hotels on it, and the last player who isn’t bankrupt wins.</p>
+<p>The prices and rents are calculated from a few constants. Prices grow steadily around the board, and rent is a fixed return on what the owner has invested, with the biggest jump at the third house. I checked it against an exact model of where tokens land, so that every district pays back in a similar time.</p>
+<p>The rules are written in C++, and the engine always knows the exact odds of the next roll or card. Python hands it a batch of games, each one runs until it needs an outside decision, and the network answers all of them in a single pass. The exact odds are what make it possible to measure luck later on.</p>
+<h2 id="reading-the-board-with-a-small-network">Reading the board with a small network</h2>
+<p>The network is a transformer, the same kind of model behind chatbots, but tiny. It sees the game as 45 tokens, one for each space, one for each player and one for the game as a whole. They’re always written from the point of view of the player deciding, which is how one network can play any seat at any table size.</p>
+<p>Each answer is read from the token it’s about. The score for building on Kiln Street comes from Kiln Street’s token, and each player’s chance of winning comes from that player’s token. There are 123 routine actions in all, covering buying, bidding, building, mortgaging and leaving the Lockup, which is the game’s jail.</p>
+<p>The forecast is used almost everywhere. It guides training, prices every deal and measures luck. When four copies play each other, it’s a little too cautious about whoever is leading, but at two and three players it’s within 2 points in every range I checked, so a player given a 70% chance wins about 70% of the time.</p>
+<h2 id="pricing-a-deal">Pricing a deal</h2>
+<p>There are far too many possible trades to give each one its own action. Instead, the engine builds up to 48 candidates around districts, such as swaps that complete a district for both sides, or cash for the last deed one side needs. The network forecasts everyone’s chances after each candidate, and the bot offers the one that helps it most, as long as the forecast says it costs the other player no more than 5 points. The other player signs if its own chances go up.</p>
+<p>Round 14 of the same game shows why deals matter. Mint gave Sky the street called Sluice Gate in return for Hemp Row and 80 in cash. The swap completed a district for each of them, so both forecasts went up, and Rose and Sun paid for it without being part of the deal.</p>
+<figure class="fig"><img src="/assets/writing/freehold/deal.svg" alt="Chance of winning before and after the swap. Mint goes from 36% to 43% and Sky from 17% to 26%. Rose goes from 13% to 7% and Sun from 35% to 24%." width="809" height="448" loading="lazy" decoding="async"><figcaption>The network’s forecasts just before and just after the deal, from media/selfplay.json in the repository.</figcaption></figure>
+<h3 id="learning-what-the-bots-will-sign">Learning what the bots will sign</h3>
+<p>The strongest scripted bot, which I call the shark, signed only about a fifth of the network’s offers. A player can make one offer a turn, so each refusal wastes a chance, and the forecast couldn’t tell which offers the shark would take.</p>
+<p>So I trained a second, much smaller model on 29,464 offers made to the scripted bots and the answers they gave. It never sees the bots’ code. On offers held back from training, it predicts the answer correctly 99.3% of the time. When the bot knows it’s facing a scripted player, it now weighs what a deal is worth by the chance of it being signed. Against two sharks, that raises signed deals from 1.7 to 2.6 a game.</p>
+<h2 id="training-on-a-laptop">Training on a laptop</h2>
+<p>Training ran in three stages, all on the same laptop.</p>
+<ul><li><strong>Self-play, 4.5 hours.</strong> The network played 768 games at a time, mostly against itself, with some against older versions and scripted bots. It learned by PPO, a method that makes moves more likely when they lead to better results than expected. The only reward was winning.</li><li><strong>Self-play with search, 1.75 hours.</strong> Every routine move was chosen by a tree search that looks ahead through the possible rolls and cards, and the network was trained to copy what the search preferred.</li><li><strong>Games against the bots, 0.9 hours.</strong> The network was told which players were scripted and used the model of what they sign. This was the fifth attempt at this stage, after earlier ones made no clear gain or got worse at four players.</li></ul>
+<p>The search stage added nothing I could measure. Searching during play didn’t help either. With 64 simulations a move, the searching version won 49.8% of two-player games against the same network without it, once luck was taken out. The final bot plays without search.</p>
+<h2 id="how-often-it-wins">How often it wins</h2>
+<p>I measured the final network on games it had never been tuned on, against the shark. Heads-up it wins 90% of games, at three players 79.9%, and at four players 58.0%.</p>
+<figure class="fig"><img src="/assets/writing/freehold/winrates.svg" alt="Win rate against sharks, next to an even share. Two players: 90% against 50%. Three players: 79.9% against 33%. Four players: 58.0% against 25%." width="796" height="359" loading="lazy" decoding="async"><figcaption>8,000 games each at three and four players and 1,000 at two, from results/sharks_stages.json and results/bots.json in the repository.</figcaption></figure>
+<p>Most of the gain after the first stage came from deals. Allowing offers that are slightly bad for the other player added 3 points at three players and 5 at four, and the model of what the bots sign added another 5 and 6. The last training stage added 1.5 points at three players and nothing at four.</p>
+<figure class="fig"><img src="/assets/writing/freehold/steps.svg" alt="Win rate after each change, at three players and at four. Self-play: 69% and 46%. Search stage: 69% and 46%. Bolder offers: 73% and 52%. Knowing what bots sign: 78% and 58%. Games against bots: 79% and 58%." width="795" height="472" loading="lazy" decoding="async"><figcaption>4,000 games a bar, from results/steps.json. This is a separate, smaller sample than the 8,000 games above, so its last bar is 79.4% where the full measurement is 79.9%.</figcaption></figure>
+<p>Part of its record comes from knowing who it’s playing. When it isn’t told which players are scripted, it wins 73.2% at three players and 51.2% at four.</p>
+<p>My goal was to pass 80% at three players, and it finished a tenth of a point short. Another hour of training on three-player games got to 81.8%, but that version won only 44.6% of two-player games against the one before it, with luck taken out. That was past a limit I had set in advance, so it ships as a second network and the default stayed the same.</p>
+<h3 id="taking-out-the-luck">Taking out the luck</h3>
+<p>Because the engine knows the exact odds, it can work out how lucky every roll and card was. Luck is the forecast after what happened, minus the average forecast over everything that could have happened, added up over the game.</p>
+<p>In 1,000 three-player games against two sharks, the bot’s luck came out even or better in 62% of them, and it won 98.7% of those. In the rest it won 45%. (That sample won 78.4% overall, which is within its margin of error of the 79.9% above.) Nearly all of its losses are games where the dice went clearly against it, so the room left to improve is in playing better from behind.</p>
+<h2 id="what-it-learned-to-do">What it learned to do</h2>
+<p>Nobody told the network how to play, so I looked at 500 four-player games between copies of it to see what it had worked out.</p>
+<ul><li><strong>It skips one district.</strong> It turns down Observatory Hill nine times in ten and lets it go to auction, yet it buys Crown Heights, which costs more, 96% of the time. Crown Heights takes two deeds to complete and Observatory Hill takes three.</li><li><strong>It leaves jail early and stays late.</strong> In the first ten rounds it gets out of the Lockup at once 93% of the time. From round 20 it does so about one time in ten, when the board is expensive to walk around and rent still comes in from inside.</li><li><strong>It builds wide first.</strong> First houses are 32% of everything it builds and hotels are 8%.</li></ul>
+<h2 id="limits">Limits</h2>
+<ul><li><strong>It hasn’t been tested against people.</strong> Every result here is against scripted bots I wrote or copies of the network itself.</li><li><strong>It still loses.</strong> One in five three-player games against the sharks goes to one of them, and about two in five at four players.</li><li><strong>It only knows this game.</strong> The network is tied to Freehold’s board and rules, so it can’t play Monopoly or any other game.</li></ul>
+<h2 id="links">Links</h2>
+<ul><li><a href="https://github.com/suhaanm/freehold" target="_blank" rel="noopener">The code on GitHub</a>, with the trained networks and every result, under the MIT licence.</li><li><a href="https://github.com/suhaanm/freehold/blob/main/media/selfplay.mp4" target="_blank" rel="noopener">A full game on video</a>, the one shown above from start to finish.</li><li><a href="https://github.com/suhaanm/freehold#quick-start" target="_blank" rel="noopener">Playing against it</a> in the terminal, on a Mac with Apple silicon.</li><li><a href="https://github.com/suhaanm/freehold/blob/main/docs/model.md" target="_blank" rel="noopener">How the model works</a>, in detail, and <a href="https://github.com/suhaanm/freehold/blob/main/docs/rules.md" target="_blank" rel="noopener">the rules of the game</a>.</li></ul>
+  </div>
+  <footer class="post-end">
+    <div class="sign"><img src="/assets/ink/logo.svg" alt="" width="34" height="48"><p>Suhaan</p></div>
+    <p class="ends"><span>the code: <a href="https://github.com/suhaanm/freehold" target="_blank" rel="noopener">github.com/suhaanm/freehold</a></span></p>
+    <p class="thanks">Thanks for reading. Questions, corrections or ideas: <a href="mailto:suhaan@mobhani.com">suhaan@mobhani.com</a></p>
+  </footer>
+</article>
+<nav class="more" aria-label="More writing"><p class="more-h">keep reading</p><div class="more-cards"><article class="mini-card"><p class="mini-label">older</p><h2 class="mini-title"><a href="/article/suhaanify">Suhaanify: a small model that writes like me</a></h2><p class="mini-dek">A 2B model, fine-tuned on what I wrote before ChatGPT, that rewrites my agents&#x27; drafts in my own voice and runs entirely on my Mac.</p><img class="mini-doodle" src="/assets/writing/suhaanify/doodle.svg" alt="" width="100" height="100" loading="lazy"></article></div></nav>
+</main>
+<footer class="foot">
+  <img class="foot-mark" src="/assets/ink/logo.svg" alt="" width="18" height="26">
+  <p><a href="/">home</a> · <a href="/article">writing</a> · <a href="/article/feed.xml">RSS feed</a> · <a href="mailto:suhaan@mobhani.com">suhaan@mobhani.com</a></p>
+  <p class="legal">© 2026 Suhaan Mobhani</p>
+</footer>
+<script src="/assets/js/writing.js" defer></script>
+</body>
+</html>

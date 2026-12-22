@@ -1,0 +1,227 @@
+{
+ "seed": 7,
+ "items": [
+  {
+   "box": [
+    20,
+    8,
+    26,
+    26
+   ],
+   "fill": "blue",
+   "color": "blue"
+  },
+  {
+   "text": "the network wins",
+   "at": [
+    58,
+    31
+   ],
+   "size": 27
+  },
+  {
+   "box": [
+    330,
+    8,
+    26,
+    26
+   ],
+   "fill": "#d9d9d6",
+   "color": "pencil"
+  },
+  {
+   "text": "an even share",
+   "at": [
+    368,
+    31
+   ],
+   "size": 27
+  },
+  {
+   "text": "2 players",
+   "at": [
+    228,
+    98
+   ],
+   "size": 30,
+   "align": "right"
+  },
+  {
+   "text": "against one shark",
+   "at": [
+    228,
+    130
+   ],
+   "size": 23,
+   "align": "right",
+   "pen": "gel",
+   "color": "pencil"
+  },
+  {
+   "box": [
+    250,
+    70,
+    479.1,
+    32
+   ],
+   "fill": "blue",
+   "color": "blue"
+  },
+  {
+   "text": "90%",
+   "at": [
+    741.12,
+    97
+   ],
+   "size": 29,
+   "color": "blue"
+  },
+  {
+   "box": [
+    250,
+    108,
+    265.0,
+    24
+   ],
+   "fill": "#d9d9d6",
+   "color": "pencil"
+  },
+  {
+   "text": "50%",
+   "at": [
+    527.0,
+    130
+   ],
+   "size": 25,
+   "color": "pencil"
+  },
+  {
+   "text": "3 players",
+   "at": [
+    228,
+    194
+   ],
+   "size": 30,
+   "align": "right"
+  },
+  {
+   "text": "against two sharks",
+   "at": [
+    228,
+    226
+   ],
+   "size": 23,
+   "align": "right",
+   "pen": "gel",
+   "color": "pencil"
+  },
+  {
+   "box": [
+    250,
+    166,
+    423.6,
+    32
+   ],
+   "fill": "blue",
+   "color": "blue"
+  },
+  {
+   "text": "79.9%",
+   "at": [
+    685.6025,
+    193
+   ],
+   "size": 29,
+   "color": "blue"
+  },
+  {
+   "box": [
+    250,
+    204,
+    176.5,
+    24
+   ],
+   "fill": "#d9d9d6",
+   "color": "pencil"
+  },
+  {
+   "text": "33%",
+   "at": [
+    438.49,
+    226
+   ],
+   "size": 25,
+   "color": "pencil"
+  },
+  {
+   "text": "4 players",
+   "at": [
+    228,
+    290
+   ],
+   "size": 30,
+   "align": "right"
+  },
+  {
+   "text": "against three sharks",
+   "at": [
+    228,
+    322
+   ],
+   "size": 23,
+   "align": "right",
+   "pen": "gel",
+   "color": "pencil"
+  },
+  {
+   "box": [
+    250,
+    262,
+    307.7,
+    32
+   ],
+   "fill": "blue",
+   "color": "blue"
+  },
+  {
+   "text": "58.0%",
+   "at": [
+    569.665,
+    289
+   ],
+   "size": 29,
+   "color": "blue"
+  },
+  {
+   "box": [
+    250,
+    300,
+    132.5,
+    24
+   ],
+   "fill": "#d9d9d6",
+   "color": "pencil"
+  },
+  {
+   "text": "25%",
+   "at": [
+    394.5,
+    322
+   ],
+   "size": 25,
+   "color": "pencil"
+  },
+  {
+   "line": [
+    [
+     250,
+     60
+    ],
+    [
+     250,
+     336
+    ]
+   ]
+  }
+ ]
+}
