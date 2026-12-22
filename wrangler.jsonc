@@ -13,7 +13,7 @@
     "not_found_handling": "none"
   },
   "d1_databases": [
-    { "binding": "DB", "database_name": "suhaan-leaderboard", "database_id": "00000000-0000-0000-0000-000000000000" }
+    { "binding": "DB", "database_name": "suhaan-leaderboard", "database_id": "f5b87c8a-1b6c-441f-a935-6fc597955fad" }
   ],
   "ratelimits": [
     { "name": "LIMIT", "namespace_id": "1001", "simple": { "limit": 20, "period": 60 } }
