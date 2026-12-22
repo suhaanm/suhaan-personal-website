@@ -5,14 +5,14 @@
   <link>https://suhaanmobhani.com/article</link>
   <description>Notes on the things Suhaan Mobhani builds, written out properly.</description>
   <language>en-GB</language>
-  <lastBuildDate>Tue, 22 Dec 2026 05:55:34 +0000</lastBuildDate>
+  <lastBuildDate>Tue, 22 Dec 2026 06:00:04 +0000</lastBuildDate>
   <atom:link href="https://suhaanmobhani.com/article/feed.xml" rel="self" type="application/rss+xml"/>
   <item>
     <title>I always lose at Monopoly, so I trained a bot</title>
     <link>https://suhaanmobhani.com/article/monopoly-bot</link>
     <guid isPermaLink="true">https://suhaanmobhani.com/article/monopoly-bot</guid>
     <pubDate>Tue, 22 Dec 2026 09:00:00 +0000</pubDate>
-    <description>It learned a Monopoly-style game in seven hours on my laptop, and wins about 80% of three-player games against scripted bots.</description>
+    <description>It taught itself a Monopoly-style game in seven hours on my laptop. Now it takes on two copies of my best scripted bot at once and wins 80% of the time.</description>
   </item>
   <item>
     <title>Suhaanify: a small model that writes like me</title>

@@ -1,7 +1,7 @@
 ---
 title: "I always lose at Monopoly, so I trained a bot"
 date: 2026-12-22
-dek: It learned a Monopoly-style game in seven hours on my laptop, and wins about 80% of three-player games against scripted bots.
+dek: It taught itself a Monopoly-style game in seven hours on my laptop. Now it takes on two copies of my best scripted bot at once and wins 80% of the time.
 doodle: /assets/writing/monopoly-bot/doodle.svg
 tags: [projects, AI]
 project: My Monopoly bot
